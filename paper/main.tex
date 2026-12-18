@@ -585,7 +585,7 @@ The companion repository (\url{https://github.com/lluiseriksson/mozes-dense-codi
   Checks \texttt{\small AST\_AUDIT=(0, 0, 0)}, evaluates all exact symbolic/rational certificates, and writes \texttt{\small verify/certificates.json}.
   \item \textbf{Layer 2 (50-Digit Numerical Matrix Verifier, repo root):} Run\\
   \texttt{\small python verify/hp\_check.py}\\
-  Asserts all unitarity and Gram max-entry residuals $< 10^{-45}$ (observed maxima $\le 5.62 \times 10^{-50}$ on the reference environment), prints \texttt{\small HP\_ALL\_PASS}, and writes \texttt{\small verify/hp\_results.json}.
+  Asserts all unitarity and Gram max-entry residuals $< 10^{-45}$ (observed maxima $\le 5.62 \times 10^{-50}$ on the reference environment), prints \texttt{\small HP\_ALL\_PASS}, and writes \texttt{\small hp\_results.json} in \texttt{\small verify/}.
   \item \textbf{Layer 3 (Automated Pytest Suite, repo root):} Run\\
   \texttt{\small pytest -v -W error tests/test\_all.py}\\
   Expected output: \texttt{\small 10 passed}.
