@@ -55,19 +55,20 @@ def test_hp_50digit_verification():
 
 
 def test_negative_control_j1_fails_orthogonality():
-    """Adversarial negative control: for j=1 (K=d+1), phase sum is 1 != 0,
-    so column 1 cannot be orthogonal to column 0, matching Theorem 2(b) obstruction."""
+    """Adversarial negative control: for j=1 (K=d+1), the formal frequency partition
+    {0,...,d-1} U {d} still covers Z_K, but a column supported on the single remainder
+    coordinate k=0 cannot be orthogonal to the constant first column w^(0): the phase
+    sum sum_{k=0}^{j-1} eta^k collapses to 1 != 0, matching the Theorem 3(b) obstruction."""
     for d in [2, 3, 4, 5]:
-        K = d + 1
         assert (d - 1) * 1 < d
-        # Cyclotomic sum for j=1 is 1, never 0
+        # For j=1, the j-term character sum equals 1 != 0, so column 1 fails orthogonality to column 0
         assert vzf.poly_sum_roots_zero(1, 1) == Fraction(1, 1)
 
 
 def test_negative_control_schur_minimal_obstruction_numerical():
-    """Adversarial negative control: verify numerically that alternating projections
-    cannot reach zero Gram error for forbidden Schur-minimal states (d=3, N=4) and (d=4, N=14)
-    whereas allowed (d=4, N=14) non-Schur-minimal (4/14,4/14,3/14,3/14) succeeds exactly."""
+    """Empirical sanity check (complementing the analytical proof in Theorem 3(b)):
+    alternating projections fail to reach zero Gram residual on the analytically
+    forbidden Schur-minimal state (d=3, N=4, lam=(3/4, 1/4, 0))."""
     rng = np.random.default_rng(12345)
     # Forbidden: d=3, N=4, lam=(3/4, 1/4, 0)
     lam_forbid = np.array([3.0 / 4.0, 1.0 / 4.0, 0.0])
@@ -102,8 +103,8 @@ def test_negative_control_perturbed_shift_breaks_orthogonality():
 
 
 def test_wcsg_general_cptp_trace_inequality():
-    """Verify the 3-line WCSG trace inequality N * lambda_0 <= d on random CPTP-like
-    orthogonal support projections in d=3 and d=4."""
+    """Positive consistency check: verify the partial-trace operator inequality
+    Tr_A(sum_a P_a) <= d * I_d of Theorem 1(a) on random orthogonal support projections."""
     rng = np.random.default_rng(77)
     for d in [3, 4]:
         # Random orthogonal basis of C^{d^2} -> pick N=d+2 rank-1 states with fixed marginal

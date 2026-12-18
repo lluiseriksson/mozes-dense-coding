@@ -33,7 +33,7 @@ def make_fig1_atlas():
         "r0_dft": "#1f77b4",            # blue
         "conj_m": "#2ca02c",            # green
         "multiblock_proved": "#17becf", # teal
-        "permitted_other": "#d8e9f0",   # pale blue-gray
+        "permitted_other": "#d9d0b8",   # warm sand/neutral (unresolved by presented criteria)
         "forbid_r1": "#ff7f0e",         # orange
         "forbid_top_band": "#d62728",   # red
         "forbid_intermediate": "#8c1d40", # deep crimson
@@ -83,18 +83,18 @@ def make_fig1_atlas():
     ax.set_yticks(range(2, 13))
     ax.set_xlabel(r"Normalized message count $N / d$ (integer $N \in [d, d^2]$)", fontsize=10.5)
     ax.set_ylabel(r"Local Hilbert-space dimension $d$", fontsize=10.5)
-    ax.set_title(r"Exact $(d, N)$ Atlas of Schur-Minimal States $|\psi_{d, N}^{\mathrm{min}}\rangle$ ($2 \leq d \leq 12$)", fontsize=11.5, pad=10)
+    ax.set_title(r"Partial $(d, N)$ Classification Atlas of Schur-Minimal States $|\psi_{d, N}^{\mathrm{min}}\rangle$ ($2 \leq d \leq 12$)", fontsize=11.3, pad=10)
     ax.grid(axis="x", linestyle="--", alpha=0.35, linewidth=0.6)
 
     legend_handles = [
-        mpatches.Patch(facecolor=colors["conj_m"], edgecolor="#333333", label=r"Conjecture M proved ($q=1, r \geq 2$; Thm. 1)"),
-        mpatches.Patch(facecolor=colors["r0_dft"], edgecolor="#333333", label=r"Exact DFT multiples ($r=0$; Thm. 3(b))"),
-        mpatches.Patch(facecolor=colors["multiblock_proved"], edgecolor="#333333", label=r"Multi-block proved ($q \geq 2$; Thm. 3(b))"),
-        mpatches.Patch(facecolor=colors["permitted_other"], edgecolor="#333333", label=r"Permitted by $(d-q)r \geq d$ (other)"),
-        mpatches.Patch(facecolor=colors["forbid_r1"], edgecolor="#333333", label=r"Forbidden $r=1$ ($N=qd+1$; Thm. 2(b))"),
-        mpatches.Patch(facecolor=colors["forbid_top_band"], edgecolor="#333333", label=r"Forbidden top band ($q=d-1, r \geq 2$; Thm. 2(b))"),
-        mpatches.Patch(facecolor=colors["forbid_intermediate"], edgecolor="#333333", label=r"New intermediate forbidden ($r \geq 2, q \leq d-2$; Thm. 2(b))"),
-        plt.Line2D([0], [0], marker="*", color="w", label=r"$\lambda_0 = d/N$ separation witness (Thm. 4)", markerfacecolor="#ffd700", markeredgecolor="#111111", markersize=9),
+        mpatches.Patch(facecolor=colors["conj_m"], edgecolor="#333333", label=r"Conjecture M proved ($q=1, r \geq 2$; Thm. 2)"),
+        mpatches.Patch(facecolor=colors["r0_dft"], edgecolor="#333333", label=r"Exact DFT multiples ($r=0$; Thm. 4(b))"),
+        mpatches.Patch(facecolor=colors["multiblock_proved"], edgecolor="#333333", label=r"Multi-block proved ($q \geq 2$; Thm. 4(b))"),
+        mpatches.Patch(facecolor=colors["permitted_other"], edgecolor="#333333", label=r"Unresolved by presented criteria; $(d-q)r \geq d$"),
+        mpatches.Patch(facecolor=colors["forbid_r1"], edgecolor="#333333", label=r"Forbidden $r=1$ ($N=qd+1$; Thm. 3(b))"),
+        mpatches.Patch(facecolor=colors["forbid_top_band"], edgecolor="#333333", label=r"Forbidden top band ($q=d-1, r \geq 2$; Thm. 3(b))"),
+        mpatches.Patch(facecolor=colors["forbid_intermediate"], edgecolor="#333333", label=r"Intermediate forbidden ($r \geq 2, q \leq d-2$; Thm. 3(b))"),
+        plt.Line2D([0], [0], marker="*", color="w", label=r"$\lambda_0 = d/N$ separation witness (Thm. 5)", markerfacecolor="#ffd700", markeredgecolor="#111111", markersize=9),
     ]
     ax.legend(handles=legend_handles, loc="lower right", fontsize=7.6, framealpha=0.95, edgecolor="#cccccc")
     fig.tight_layout()
@@ -133,7 +133,7 @@ def make_fig2_entropy():
     ax.set_ylim(0.15, 1.08)
     ax.set_xlabel(r"Normalized message count $K / d = 1 + j / d$ ($j \in \{2, \dots, d\}$)", fontsize=10.5)
     ax.set_ylabel(r"Minimal entanglement entropy $E(|\psi_{d, K}\rangle)$ (bits)", fontsize=10.5)
-    ax.set_title(r"Exact Conjecture M Minimal Entanglement Frontier (Theorem 1)", fontsize=11.5, pad=10)
+    ax.set_title(r"Conjecture M Minimal Entanglement Frontier (Theorem 2)", fontsize=11.5, pad=10)
     ax.grid(True, linestyle="--", alpha=0.35, linewidth=0.6)
     ax.legend(loc="lower right", fontsize=8.3, ncol=2, framealpha=0.95, edgecolor="#cccccc")
     fig.tight_layout()

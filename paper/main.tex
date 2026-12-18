@@ -6,13 +6,14 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
 \hypersetup{
-  pdftitle={Complete All-Dimension Proof of the Mozes-Oppenheim-Reznik Dense Coding Conjecture, Naimark-Complement Rigidity, and Schur-Minimal Boundary Obstructions},
+  pdftitle={All-Dimension Proof of the Mozes-Oppenheim-Reznik Dense Coding Conjecture, Naimark-Complement Rigidity, and Schur-Minimal Boundary Obstructions},
   pdfauthor={Lluis Eriksson},
   pdfsubject={Quantum Information Theory; Deterministic Dense Coding; Tight Frames},
   pdfkeywords={deterministic dense coding, Mozes-Oppenheim-Reznik conjecture, Conjecture M, Naimark complement, tight frames, Schur majorization, unistochastic matrices}
@@ -23,9 +24,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
@@ -41,7 +42,7 @@
 \newcommand{\braket}[2]{\langle#1|#2\rangle}
 \newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
 
-\title{\textbf{Complete All-Dimension Proof of the Mozes-Oppenheim-Reznik Dense Coding Conjecture, Naimark-Complement Rigidity, and Schur-Minimal Boundary Obstructions}}
+\title{\textbf{All-Dimension Proof of the Mozes-Oppenheim-Reznik Dense Coding Conjecture, Naimark-Complement Rigidity, and Schur-Minimal Boundary Obstructions}}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -49,9 +50,9 @@
 \maketitle
 
 \begin{abstract}
-We resolve in full generality, across every local dimension $d \ge 2$, the deterministic dense coding minimal-entanglement conjecture posed by Mozes, Oppenheim, and Reznik (Phys.\ Rev.\ A \textbf{71}, 012311, 2005) and formulated as Conjecture~M by Bourdon, Gerjuoy, McDonald, and Williams (Phys.\ Rev.\ A \textbf{77}, 022305, 2008). Specifically, for every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$ (message count $K = d + j$), we construct an explicit, closed-form family of $K$ local unitary operators $U_a = D^a W_{d,j} \Phi_a \in U(d)$ ($a = 0, \dots, K - 1$) such that the encoded states $(U_a \otimes I_d)\ket{\psi_{d, d+j}}$ are mutually orthonormal for the rank-two bipartite pure state $\ket{\psi_{d, d+j}} = \sqrt{d/(d+j)}\ket{00} + \sqrt{j/(d+j)}\ket{11}$. Combining this construction with a self-contained four-line proof of the general trace-preserving Wu-Cohen-Sun-Griffiths bound $\lambda_0 \le d/K$ and strict Schur-concavity proves that $\ket{\psi_{d, d+j}}$ uniquely minimizes (up to local unitaries) the von Neumann entanglement entropy and every strictly Schur-concave entanglement measure among all bipartite pure states supporting $K = d + j$ deterministic messages under arbitrary local completely positive trace-preserving (CPTP) encodings.
+We resolve across every local dimension $d \ge 2$ the deterministic dense coding minimal-entanglement conjecture posed by Mozes, Oppenheim, and Reznik (Phys.\ Rev.\ A \textbf{71}, 012311, 2005) and formulated as Conjecture~M by Bourdon, Gerjuoy, McDonald, and Williams (Phys.\ Rev.\ A \textbf{77}, 022305, 2008). Specifically, for every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$ (message count $K = d + j$), we construct an explicit, closed-form family of $K$ local unitary operators $U_a = D^a W_{d,j} \Phi_a \in U(d)$ ($a = 0, \dots, K - 1$) such that the encoded states $(U_a \otimes I_d)\ket{\psi_{d, d+j}}$ are mutually orthonormal for the rank-two bipartite pure state $\ket{\psi_{d, d+j}} = \sqrt{d/(d+j)}\ket{00} + \sqrt{j/(d+j)}\ket{11}$. Combining this construction with a self-contained four-line proof of the general trace-preserving Wu-Cohen-Sun-Griffiths bound $\lambda_0 \le d/K$ and strict Schur-concavity proves that $\ket{\psi_{d, d+j}}$ uniquely minimizes (up to local unitaries) the von Neumann entanglement entropy and every strictly Schur-concave entanglement measure among all bipartite pure states supporting $K = d + j$ deterministic messages under arbitrary local completely positive trace-preserving (CPTP) encodings.
 
-Beyond the regime $d + 2 \le K \le 2d$, we establish a complete structural theory for all message counts $N = qd + r \in \{d, \dots, d^2\}$ ($q = \lfloor N/d \rfloor$, $0 \le r \le d - 1$) on the boundary $\lambda_0 = d/N$. First, we prove via an elementary operator-inequality argument that every deterministic $N$-message CPTP local encoding on any state with $\lambda_0 = d/N$ produces pure encoded states and acts identically on the resource state to a family of local unitaries. Second, we characterize all unitary encodings on the unique Schur-minimal boundary state $\ket{\psi_{d, N}^{\min}}$ via mutually orthogonal unit-norm tight frames and their Naimark complements, and derive a universal necessary trace-obstruction inequality $(d - q)r \ge d$ (valid for all $1 \le q, r \le d - 1$ and all CPTP encodings). This single inequality unifies the known $r = 1$ obstructions ($N = qd + 1$), establishes impossibility across the entire top band $d^2 - d + 1 \le N \le d^2 - 1$, and uncovers an infinite intermediate obstruction zone ($r \ge 2$, $q \le d - 2$) beginning at $(d, N) = (5, 17)$. Third, we establish a general unistochastic shift-Fourier criterion that realizes $\ket{\psi_{d, qd+r}^{\min}}$ in closed form for all $r = 0$, all $1 \le q \le \min(r - 1, d - r)$ with $2 \le r \le d - 2$, and all $(q, r) = (2, 2)$ with $d \ge 4$. Finally, we prove a sharp separation between boundary saturation $\lambda_0 = d/N$ and Schur-minimality inside the obstruction zone $(d - q)r < d$, both for every even dimension $d = 2k \ge 4$ at $N = kM$ ($4 \le M \le 4k$, including $N = d^2 - d/2$) via real harmonic $SU(2)$-block Naimark frames, and at $(d, N) = (3, 7)$ via an explicit radical unistochastic matrix over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, i)$. All algebraic identities, 50-digit evaluations, negative controls, and 12 core all-dimension theorems in Pure-Init Lean~4.36.0 are independently verified.
+Beyond the regime $d + 2 \le K \le 2d$, we develop a structural analysis for general message counts $N = qd + r \in \{d, \dots, d^2\}$ ($q = \lfloor N/d \rfloor$, $0 \le r \le d - 1$) on the boundary $\lambda_0 = d/N$. First, we give an elementary operator-inequality proof that every deterministic $N$-message CPTP local encoding on any state with $\lambda_0 = d/N$ produces pure encoded states and acts identically on the resource state to a family of local unitaries (recovering Beran and Cohen, Phys.\ Rev.\ A \textbf{79}, 032307, 2009, Theorem~4). Second, we characterize all unitary encodings on the unique Schur-minimal (majorization-maximal, entropy-minimal) boundary state $\ket{\psi_{d, N}^{\min}}$ via mutually orthogonal unit-norm tight frames and their Naimark complements, and prove a general necessary trace-obstruction inequality $(d - q)r \ge d$ valid for every pure state with $\lambda_0 = \dots = \lambda_{q-1} = d/N$ ($1 \le q, r \le d - 1$) under arbitrary local CPTP encodings. This single inequality defines the positive-remainder obstruction zone $\mathcal{O}_d := \{(q, r) : 1 \le q, r \le d - 1,\; (d - q)r < d\}$, recovering the $r = 1$ obstructions of Bourdon et~al.\ and Beran and Cohen in full generality, ruling out the top band $q = d - 1$, and identifying an infinite intermediate obstruction family $(d, (d - 2)d + 2)$ for $d \ge 5$ beginning at $(5, 17)$. Third, we establish a unistochastic shift-Fourier criterion realizing $\ket{\psi_{d, qd+r}^{\min}}$ via explicit active columns (completed deterministically to $W \in U(d)$) for all $r = 0$, all $1 \le q \le \min(r - 1, d - r)$ with $2 \le r \le d - 2$, and all $(q, r) = (2, 2)$ with $d \ge 4$. Fourth, we construct explicit boundary-saturating ($\lambda_0 = d/N$) realizations for every even dimension $d = 2k \ge 4$ and $M \in \{4, \dots, 4k\}$ ($N = kM$) via real harmonic $SU(2)$-block Naimark frames, which yields an infinite all-even-dimension family of separation witnesses inside $\mathcal{O}_d$ precisely at $M = 4k - 1$ ($N = d^2 - d/2$), together with an odd-dimension separation witness at $(d, N) = (3, 7) \in \mathcal{O}_3$ via an explicit radical unitary $W_{3,7} \in U(3)$ over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, i)$. All theorems are proved analytically in full in the text; a public MIT-licensed companion repository supplies supplementary exact symbolic and rational checks over finite parameter ranges, 50-digit numerical matrix evaluations, automated tests, and 12 Pure-Init Lean~4.36.0 theorems formalizing the integer/rational arithmetic, majorization, and bucket-cover layers.
 \end{abstract}
 
 \section{Introduction}
@@ -64,38 +65,42 @@ In the Bennett-Wiesner dense coding protocol~\cite{BW92}, two parties Alice and 
 \qquad
 \sum_{c=0}^{d-1} \lambda_c = 1,
 \end{equation}
-with diagonal Schmidt operator $\Lambda = \diag(\lambda_0, \dots, \lambda_{d-1})$, a fundamental question is the exact trade-off between the entanglement of $\ket{\psi}$ and the maximum integer $N \in \{d, d+1, \dots, d^2\}$ of deterministic (zero-error) classical messages that Alice can encode via local operations.
+with diagonal Schmidt operator $\Lambda = \diag(\lambda_0, \dots, \lambda_{d-1})$, a fundamental question is the exact trade-off between the entanglement of $\ket{\psi}$ and the maximum integer $N \in \{d, d+1, \dots, d^2\}$ of deterministic (zero-error) classical messages that Alice can encode via local operations. Throughout this paper, we call a Schmidt spectrum $\lambda^* \in \Delta_{d-1}$ \emph{Schur-minimal} within a feasible set $\mathcal{F} \subseteq \Delta_{d-1}$ if $\lambda \prec \lambda^*$ (majorization-maximal) for every $\lambda \in \mathcal{F}$, so that $\lambda^*$ minimizes every Schur-concave entanglement measure (such as von Neumann, R\'enyi, and Tsallis entropies) over $\mathcal{F}$.
 
 Mozes, Oppenheim, and Reznik~\cite{MOR05} initiated the systematic study of deterministic dense coding with partially entangled qudits, showing that for every $d \ge 3$ deterministic dense coding beyond the classical limit $d$ is possible even with less than one ebit of entanglement. Based on numerical optimization and explicit low-dimensional families, Mozes, Oppenheim, and Reznik~\cite[Table~I]{MOR05} conjectured that for every $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$, the bipartite pure state of minimal entanglement entropy supporting $K = d + j$ orthogonal local unitaries is the rank-two state
 \begin{equation}\label{eq:psi-conjm}
 \ket{\psi_{d, d+j}} = \sqrt{\frac{d}{d+j}}\,\ket{00} + \sqrt{\frac{j}{d+j}}\,\ket{11}.
 \end{equation}
-Subsequently, Wu, Cohen, Sun, and Griffiths~\cite{WCSG06} proved that any pure state supporting $N$ deterministic messages (under arbitrary local quantum operations) must satisfy the largest-Schmidt-coefficient bound
+Subsequently, Wu, Cohen, Sun, and Griffiths~\cite{WCSG06} proved that any pure state supporting $N$ deterministic messages under arbitrary local quantum operations must satisfy the largest-Schmidt-coefficient bound
 \begin{equation}\label{eq:wcsg}
 \lambda_0 \le \frac{d}{N}.
 \end{equation}
-Ji, Feng, Duan, and Ying~\cite{JFDY06} established the boundary effect proving that no state can have maximal deterministic capacity equal to $d^2 - 1$ (any state supporting $d^2 - 1$ messages must be maximally entangled and therefore supports $d^2$). Bourdon, Gerjuoy, McDonald, and Williams~\cite{BGMW08} formalized the minimal-entanglement proposal of~\cite{MOR05} as \emph{Conjecture~M}, proved that $\lambda_0 < d/(d+1)$ strictly when $K = d + 1$ (Proposition~1 of~\cite{BGMW08}), verified Conjecture~M for dimensions $d = 3$ and $d = 4$, and established the boundary cases $j = 2$ and $j = d - 1$ (with $j = d$ already known) for all $d \ge 3$. However, the full Conjecture~M for all $d \ge 5$ and all intermediate $j \in \{3, \dots, d - 2\}$ remained open.
+Ji, Feng, Duan, and Ying~\cite{JFDY06} established the boundary effect for isometric (unitary) encodings, proving that no non-maximally entangled state can support $d^2 - 1$ unitary messages; Bourdon and Gerjuoy~\cite{BG10} subsequently extended this $d^2 - 1$ impossibility to general local CPTP encodings. Bourdon, Gerjuoy, McDonald, and Williams~\cite{BGMW08} formalized the minimal-entanglement proposal of~\cite{MOR05} as \emph{Conjecture~M}, proved that $\lambda_0 < d/(d+1)$ strictly when $K = d + 1$ under unitary encodings (\cite[Proposition~II.3]{BGMW08}), verified Conjecture~M for dimensions $d = 3$ and $d = 4$, and established the boundary cases $j = 2$ and $j = d - 1$ (with $j = d$ already known) for all $d \ge 3$. However, the full Conjecture~M for all $d \ge 5$ and all intermediate $j \in \{3, \dots, d - 2\}$ remained open.
 
-In a companion study of the phase diagram for general $N \in \{d, \dots, d^2\}$, Beran and Cohen~\cite{BC09} proved two fundamental boundary theorems: Theorem~1 of~\cite{BC09} shows that when the largest $m$ Schmidt coefficients are equal, $N = md + 1$ messages cannot saturate $\lambda_0 = d/N$; Theorem~2 of~\cite{BC09} shows that at any point where the bound $\lambda_0 = d/N$ is saturated, only operations acting as unitaries on the resource state can achieve $N$ messages. Beran and Cohen also highlighted numerical evidence in $d = 3, 4$ suggesting that $\lambda_0 = d/N$ is saturated by some state for every $N \in \{d, \dots, d^2\} \setminus \{d+1, d^2-1\}$.
+In companion studies of the phase diagram for general $N \in \{d, \dots, d^2\}$, Beran and Cohen~\cite{BC08} studied non-optimality of unitary encodings and examined a paired-weight block structure at $(d, N) = (4, 10)$ with spectrum $(0.4, 0.4, 0.1, 0.1)$, while Beran and Cohen~\cite{BC09} proved two fundamental boundary theorems: \cite[Theorem~1]{BC09} shows that when the largest $m$ Schmidt coefficients are equal, $N = md + 1$ unitary messages cannot saturate $\lambda_0 = d/N$; \cite[Theorem~4]{BC09} shows that at any point where the bound $\lambda_0 = d/N$ is saturated, only operations acting as unitaries on the resource state can achieve $N$ messages. Beran and Cohen~\cite{BC09} also reported numerical evidence in $d = 3, 4$ suggesting that $\lambda_0 = d/N$ is saturated by some state for every $N \in \{d, \dots, d^2\} \setminus \{d+1, d^2-1\}$.
 
 \subsection{Summary of Main Results}
 
-This paper settles Conjecture~M unconditionally in every dimension and develops a unified structural theory of the WCSG boundary $\lambda_0 = d/N$ for all $(d, N)$:
+This paper resolves Conjecture~M in every dimension and develops a structural analysis of the WCSG boundary $\lambda_0 = d/N$ for general $(d, N)$:
 
 \begin{enumerate}
-  \item \textbf{Unconditional all-dimension proof of Conjecture~M (Theorem~\ref{thm:conjm}).} For every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$, we construct an explicit, closed-form family of $K = d + j$ unitaries $U_a = D^a W_{d,j} \Phi_a \in U(d)$ whose entries are elementary algebraic expressions in roots of unity and square roots, proving exact orthogonality $\Tr(U_a^\dagger U_b \Lambda_{d, d+j}) = \delta_{ab}$ for all $0 \le a, b \le K - 1$. Using the general-CPTP WCSG bound $\lambda_0 \le d/K$ and strict Schur-concavity, we show that $\ket{\psi_{d, d+j}}$ is the unique pure state (up to local unitaries) minimizing the von Neumann entanglement entropy, every R\'enyi-$\alpha$ entropy ($\alpha \in (0, \infty)$), and every Tsallis-$q$ entropy ($q > 0$, $q \neq 1$) among all states supporting $K = d + j$ messages under arbitrary local CPTP encodings.
-  \item \textbf{Self-contained CPTP-to-unitary boundary collapse (Theorem~\ref{thm:cptp-collapse}).} We present a concise, self-contained operator-inequality proof of the general-CPTP WCSG bound $\lambda_0 \le d/N$ and show directly that whenever $\lambda_0 = d/N$, every deterministic $N$-message CPTP encoding produces pure encoded states and acts identically on $\ket{\psi}$ to a family of $N$ local unitaries in $U(d)$ (recovering~\cite[Theorem~2]{BC09} without ancillary purifications).
-  \item \textbf{Naimark-complement rigidity and Master Trace-Obstruction Law (Theorem~\ref{thm:obstruction}).} For any $N = qd + r \in \{d, \dots, d^2\}$ ($q = \lfloor N/d \rfloor$, $0 \le r \le d - 1$), define the unique Schur-minimal boundary state
+  \item \textbf{Self-contained CPTP-to-unitary boundary collapse (Theorem~\ref{thm:cptp-collapse}).} We present a concise, self-contained operator-inequality proof of the general-CPTP WCSG bound $\lambda_0 \le d/N$ and show directly that whenever $\lambda_0 = d/N$, every deterministic $N$-message CPTP encoding produces pure encoded states and acts identically on $\ket{\psi}$ to a family of $N$ local unitaries in $U(d)$ (recovering~\cite[Theorem~4]{BC09} without ancillary purifications).
+  \item \textbf{All-dimension proof of Conjecture~M (Theorem~\ref{thm:conjm}).} For every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$, we construct an explicit, closed-form family of $K = d + j$ unitaries $U_a = D^a W_{d,j} \Phi_a \in U(d)$ whose entries are elementary algebraic expressions in roots of unity and square roots, proving exact orthogonality $\Tr(U_a^\dagger U_b \Lambda_{d, d+j}) = \delta_{ab}$ for all $0 \le a, b \le K - 1$. Using the general-CPTP WCSG bound $\lambda_0 \le d/K$ and strict Schur-concavity, we show that $\ket{\psi_{d, d+j}}$ is the unique pure state (up to local unitaries) minimizing the von Neumann entanglement entropy, every R\'enyi-$\alpha$ entropy ($\alpha \in (0, \infty)$), and every Tsallis-$q$ entropy ($q > 0$, $q \neq 1$) among all states supporting $K = d + j$ messages under arbitrary local CPTP encodings.
+  \item \textbf{Naimark-complement rigidity and Trace-Obstruction Law (Theorem~\ref{thm:obstruction}).} For any $N = qd + r \in \{d, \dots, d^2\}$ ($q = \lfloor N/d \rfloor$, $0 \le r \le d - 1$), define the unique Schur-minimal boundary state
   \begin{equation}\label{eq:psi-min}
   \ket{\psi_{d, N}^{\min}} = \sum_{c=0}^{q-1} \sqrt{\frac{d}{N}}\,\ket{cc} + \sqrt{\frac{r}{N}}\,\ket{qq}
   \end{equation}
-  (with the last term omitted when $r = 0$). We prove that unitary encodings on $\ket{\psi_{d, N}^{\min}}$ are in exact correspondence with $q$ mutually orthogonal rank-$d$ unit-norm tight frames in $\C^d$ together with a complementary rank-$r$ Naimark tight frame satisfying columnwise orthogonality. Projecting onto the $r$-dimensional subspace of the remainder frame yields the universal necessary condition
+  (with the last term omitted when $r = 0$). We prove that unitary encodings on $\ket{\psi_{d, N}^{\min}}$ are characterized by $q$ mutually orthogonal rank-$d$ unit-norm tight frames in $\C^d$ together with (when $r \ge 1$) a complementary rank-$r$ Naimark projection satisfying columnwise orthogonality. Compressing Bessel's inequality onto the span of any active tail column yields a general necessary condition valid for \emph{every} pure state satisfying $\lambda_0 = \dots = \lambda_{q-1} = d/N$ under arbitrary local CPTP encodings:
   \begin{equation}\label{eq:master-obs}
-  (d - q)\,r \ge d \qquad \Longleftrightarrow \qquad \frac{q}{d} + \frac{1}{r} \le 1 \qquad (1 \le q, r \le d - 1),
+  (d - q)\,r \ge d \qquad \Longleftrightarrow \qquad \frac{q}{d} + \frac{1}{r} \le 1 \qquad (1 \le q, r \le d - 1).
   \end{equation}
-  valid for all local CPTP encodings. This single inequality recovers all $r = 1$ obstructions ($N = qd + 1$, unifying~\cite[Proposition~1]{BGMW08} and~\cite[Theorem~1]{BC09}), rules out $\ket{\psi_{d, N}^{\min}}$ across the entire top band $q = d - 1$ ($d^2 - d + 1 \le N \le d^2 - 1$), and reveals a new infinite intermediate obstruction zone ($r \ge 2$, $q \le d - 2$) containing $(d, N) = (d, (d-2)d + 2)$ for every $d \ge 5$, starting at $(d, N) = (5, 17)$.
-  \item \textbf{Unistochastic shift-Fourier criterion and multi-block realizability (Theorem~\ref{thm:multiblock}).} We prove that shift-modulated unitary families $U_a = D_a W \Phi_a$ satisfy $\Tr(U_a^\dagger U_b \Lambda) = \delta_{ab}$ if and only if the unistochastic matrix $B_{k,c} = |W_{k,c}|^2$ satisfies a uniform bucket-balance equation over $\Z_N$. This yields explicit closed-form realizations of $\ket{\psi_{d, qd+r}^{\min}}$ for all $r = 0$ ($N = qd$, $1 \le q \le d$), all $d \ge 4$ with $2 \le r \le d - 2$ and $1 \le q \le \min(r - 1, d - r)$, and all $d \ge 4$ with $(q, r) = (2, 2)$ ($N = 2d + 2$).
-  \item \textbf{Sharp boundary-saturation versus Schur-minimality separation (Theorem~\ref{thm:separation}).} Inside the obstruction zone $(d - q)r < d$ where $\ket{\psi_{d, N}^{\min}}$ is impossible, we construct explicit non-Schur-minimal states that still saturate $\lambda_0 = d/N$: (a) for every even dimension $d = 2k \ge 4$ and every $M \in \{4, \dots, 4k\}$ ($N = kM$, including $N = d^2 - d/2$ where $q = d - 1$ and $r = d/2$), via block-permutation $SU(2)$ unitaries built from real harmonic tight frames on $\Z_M$; and (b) at $(d, N) = (3, 7)$ ($q = 2, r = 1$), via an explicit radical unistochastic $3 \times 3$ unitary $W_{3,7}$ over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, i)$ arising from the right triangle $1^2 + (\sqrt{2})^2 = (\sqrt{3})^2$.
+  Defining the positive-remainder obstruction zone
+  \begin{equation}\label{eq:obs-zone}
+  \mathcal{O}_d := \bigl\{(q, r) : 1 \le q \le d - 1,\; 1 \le r \le d - 1,\; (d - q)r < d\bigr\},
+  \end{equation}
+  this single inequality recovers the $r = 1$ obstructions of~\cite[Proposition~II.3]{BGMW08} ($q = 1$, arbitrary tail spectrum) and~\cite[Theorem~1]{BC09} (all $1 \le q \le d - 1$, equal top $q$ weights) in full generality and extends them to all CPTP encodings, rules out the entire top band $q = d - 1$ ($d^2 - d + 1 \le N \le d^2 - 1$), and identifies an infinite intermediate obstruction family $(d, N) = (d, (d-2)d + 2)$ for every $d \ge 5$, starting at $(d, N) = (5, 17)$.
+  \item \textbf{Unistochastic shift-Fourier criterion and multi-block realizability (Theorem~\ref{thm:multiblock}).} We prove that shift-modulated unitary families $U_a = D_a W \Phi_a$ satisfy $\Tr(U_a^\dagger U_b \Lambda) = \delta_{ab}$ if and only if the unistochastic matrix $B_{k,c} = |W_{k,c}|^2$ satisfies a uniform bucket-balance equation over $\Z_N$. This yields realizations of $\ket{\psi_{d, qd+r}^{\min}}$ via the full DFT unitary for all $r = 0$ ($N = qd$, $1 \le q \le d$), and via explicit orthonormal active columns (completed deterministically to $W \in U(d)$ by Gram-Schmidt on the standard basis) for all $d \ge 4$ with $2 \le r \le d - 2$ and $1 \le q \le \min(r - 1, d - r)$, as well as all $d \ge 4$ with $(q, r) = (2, 2)$ ($N = 2d + 2$).
+  \item \textbf{Boundary saturation and separation inside $\mathcal{O}_d$ (Theorem~\ref{thm:separation}).} Generalizing the $(4, 10)$ block precursor of~\cite{BC08}, we construct explicit block-permutation $SU(2)$ local unitaries saturating $\lambda_0 = d/N$ for every even dimension $d = 2k \ge 4$ and every $M \in \{4, \dots, 4k\}$ ($N = kM$) via real harmonic tight frames on $\Z_M$. Analyzing the Euclidean division of $N = kM$ by $d = 2k$ shows that $(q, r) \in \mathcal{O}_d$ holds if and only if $M = 4k - 1$ ($N = d^2 - d/2$, $q = d - 1, r = d/2$), giving an infinite all-even-dimension family of separation witnesses where $\lambda_0 = d/N$ is saturated even though $\ket{\psi_{d, N}^{\min}}$ is impossible. In odd dimension, we also construct an explicit separation witness at $(d, N) = (3, 7)$ ($(q, r) = (2, 1) \in \mathcal{O}_3$) via a radical $3 \times 3$ unitary $W_{3,7}$ over $\mathbb{Q}(\sqrt{2}, \sqrt{3}, i)$.
 \end{enumerate}
 
 \section{Preliminaries and Boundary Collapse}
@@ -110,7 +115,7 @@ A pure state $\ket{\psi} \in \C^d \otimes \C^d$ \emph{supports deterministic den
 \end{equation}
 \end{definition}
 
-We begin with a self-contained operator-inequality proof of both the general-CPTP WCSG bound~\cite{WCSG06} and the exact collapse of boundary CPTP encodings to local unitaries~\cite[Theorem~2]{BC09}.
+We begin with a self-contained operator-inequality proof of both the general-CPTP WCSG bound~\cite{WCSG06} and the exact collapse of boundary CPTP encodings to local unitaries~\cite[Theorem~4]{BC09}.
 
 \begin{theorem}[WCSG bound and CPTP-to-unitary boundary collapse]\label{thm:cptp-collapse}
 Let $\ket{\psi} \in \C^d \otimes \C^d$ be a pure state with Schmidt spectrum $\lambda_0 \ge \dots \ge \lambda_{d-1} \ge 0$, and suppose $\mathcal{E}_0, \dots, \mathcal{E}_{N-1}$ are local CPTP maps supporting deterministic dense coding of $N \ge 1$ messages on $\ket{\psi}$. Then:
@@ -153,11 +158,11 @@ Finally, let $\mathcal{E}_a(\rho) = \sum_{\mu=1}^{\kappa_a} K_{a,\mu}\rho K_{a,\
 Hence $\{\ket{v_{a,c}} : c \in S\}$ is an orthonormal set in $\C^d$, which extends to a unitary $U_a \in U(d)$ with $U_a\ket{c} = \ket{v_{a,c}}$ for all $c \in S$. Then $(U_a \otimes I_B)\ket{\psi} = \ket{\phi_a}$, so $\sigma_a = (U_a \otimes I_B)\ketbra{\psi}{\psi}(U_a^\dagger \otimes I_B)$.
 \end{proof}
 
-\section{Complete All-Dimension Proof of Conjecture~M}\label{sec:conjm}
+\section{All-Dimension Proof of Conjecture~M}\label{sec:conjm}
 
-We now prove Conjecture~M~\cite{MOR05,BGMW08} unconditionally for every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$.
+We now prove Conjecture~M~\cite{MOR05,BGMW08} for every integer $d \ge 2$ and every $j \in \{2, 3, \dots, d\}$. For a Schmidt probability vector $\lambda = (\lambda_0, \dots, \lambda_{d-1}) \in \Delta_{d-1}$, we define the von Neumann entanglement entropy $E(\ket{\psi}) := -\sum_{c=0}^{d-1} \lambda_c \log_2 \lambda_c$ (with the convention $0 \log_2 0 = 0$), the R\'enyi-$\alpha$ entropy $H_\alpha(\lambda) := \frac{1}{1-\alpha}\log_2\!\bigl(\sum_{c=0}^{d-1} \lambda_c^\alpha\bigr)$ for $\alpha \in (0, 1) \cup (1, \infty)$ with continuous extension $H_1(\lambda) := E(\ket{\psi})$ at $\alpha = 1$, and the Tsallis-$q$ entropy $T_q(\lambda) := \frac{1}{q-1}\bigl(1 - \sum_{c=0}^{d-1} \lambda_c^q\bigr)$ for $q > 0$, $q \neq 1$.
 
-\begin{theorem}[Unconditional proof of Conjecture~M]\label{thm:conjm}
+\begin{theorem}[All-dimension proof of Conjecture~M]\label{thm:conjm}
 Let $d \ge 2$ and $j \in \{2, 3, \dots, d\}$, and set $K := d + j$. Consider the rank-two bipartite pure state
 \[
 \ket{\psi_{d, d+j}} = \sqrt{\frac{d}{d+j}}\,\ket{00} + \sqrt{\frac{j}{d+j}}\,\ket{11} \in \C^d \otimes \C^d.
@@ -196,7 +201,7 @@ Let $d \ge 2$ and $j \in \{2, 3, \dots, d\}$, and set $K := d + j$. Consider the
   \end{align}
   the $K$ local unitaries satisfy $\bra{\psi_{d, d+j}}(U_a^\dagger U_b \otimes I_d)\ket{\psi_{d, d+j}} = \delta_{ab}$ for all $0 \le a, b \le K - 1$.
 
-  \item[\textup{(b)}] \emph{Unique universal Schur-minimal optimality.} Among all pure states $\ket{\psi} \in \C^d \otimes \C^d$ supporting deterministic dense coding of $K = d + j$ messages under arbitrary local CPTP encodings, $\ket{\psi_{d, d+j}}$ is the unique state (up to local unitaries) minimizing the von Neumann entanglement entropy $E(\ket{\psi}) = -\sum_{c=0}^{d-1} \lambda_c \log_2 \lambda_c$, every R\'enyi-$\alpha$ entanglement entropy $H_\alpha(\lambda)$ for $\alpha \in (0, \infty)$, every Tsallis-$q$ entanglement entropy $T_q(\lambda)$ for $q > 0$ ($q \neq 1$), and in general every strictly Schur-concave entanglement measure.
+  \item[\textup{(b)}] \emph{Unique universal Schur-minimal optimality.} Among all pure states $\ket{\psi} \in \C^d \otimes \C^d$ supporting deterministic dense coding of $K = d + j$ messages under arbitrary local CPTP encodings, $\ket{\psi_{d, d+j}}$ is the unique state (up to local unitaries) minimizing the von Neumann entanglement entropy $E(\ket{\psi})$, every R\'enyi-$\alpha$ entanglement entropy $H_\alpha(\lambda)$ for $\alpha \in (0, \infty)$, every Tsallis-$q$ entanglement entropy $T_q(\lambda)$ for $q > 0$ ($q \neq 1$), and in general every strictly Schur-concave entanglement measure.
 \end{enumerate}
 \end{theorem}
 
@@ -211,7 +216,7 @@ Let $d \ge 2$ and $j \in \{2, 3, \dots, d\}$, and set $K := d + j$. Consider the
   \qquad
   w^{(j)} = \sqrt{\frac{s}{d}}\,(e_0^{(j)}, 0) - \sqrt{\frac{j}{d}}\,(0, e_0^{(s)}),
   \]
-  which is a $2 \times 2$ orthogonal rotation since $(j/d) + (s/d) = 1$.
+  which is a $2 \times 2$ real orthogonal matrix (reflection) since $(j/d) + (s/d) = 1$.
 \end{itemize}
 Hence the columns of $W_{d,j}$ form an orthonormal basis of $\C^d$, so $W_{d,j} \in U(d)$ and consequently $U_a = D^a W_{d,j} \Phi_a \in U(d)$ for every $a \in \{0, \dots, K - 1\}$.
 
@@ -233,21 +238,21 @@ where the final equality uses the geometric-series identity $(\omega^{b-a} - 1)\
   \item For $t = 1$: $\lambda_0 \le d/K = \lambda^*_0$.
   \item For every $2 \le t \le d$: $\sum_{c=0}^{t-1} \lambda_c \le \sum_{c=0}^{d-1} \lambda_c = 1 = \frac{d}{K} + \frac{j}{K} = \sum_{c=0}^{t-1} \lambda^*_c$.
 \end{itemize}
-Thus $\lambda$ is majorized by $\lambda^*$ ($\lambda \prec \lambda^*$). Equality $\lambda = \lambda^*$ holds if and only if $\lambda_0 = d/K$ and $\lambda_0 + \lambda_1 = 1$, which uniquely forces $\lambda_1 = j/K$ and $\lambda_2 = \dots = \lambda_{d-1} = 0$. Because every strictly Schur-concave function $\Phi$ on the probability simplex $\Delta_{d-1}$ satisfies $\Phi(\lambda) \ge \Phi(\lambda^*)$ with equality if and only if $\lambda = \lambda^*$~\cite[Theorem~3.A.4]{MOA11}, and because the von Neumann entropy, every R\'enyi-$\alpha$ entropy for $\alpha \in (0, \infty)$, and every Tsallis-$q$ entropy for $q > 0$ ($q \neq 1$) are strictly Schur-concave on $\Delta_{d-1}$, $\ket{\psi_{d, d+j}}$ is the unique minimizer up to local unitaries. (The non-strict Schur-concave measures $H_0$ and $H_\infty$ are also minimized at $\ket{\psi_{d, d+j}}$, though not uniquely.)
+Thus $\lambda$ is majorized by $\lambda^*$ ($\lambda \prec \lambda^*$). Equality $\lambda = \lambda^*$ holds if and only if $\lambda_0 = d/K$ and $\lambda_0 + \lambda_1 = 1$, which uniquely forces $\lambda_1 = j/K$ and $\lambda_2 = \dots = \lambda_{d-1} = 0$. Because every strictly Schur-concave function $\Phi$ on the probability simplex $\Delta_{d-1}$ satisfies $\Phi(\lambda) \ge \Phi(\lambda^*)$ with equality if and only if $\lambda = \lambda^*$~\cite[Theorem~3.A.4]{MOA11}, and because the von Neumann entropy, every R\'enyi-$\alpha$ entropy for $\alpha \in (0, \infty)$, and every Tsallis-$q$ entropy for $q > 0$ ($q \neq 1$) are strictly Schur-concave on $\Delta_{d-1}$, $\ket{\psi_{d, d+j}}$ is the unique minimizer up to local unitaries. (The non-strict Schur-concave measures $H_0$ and $H_\infty$ also attain their minimum at $\ket{\psi_{d, d+j}}$, although strict Schur-concavity alone does not establish general uniqueness for them; indeed, uniqueness can still hold at endpoint parameters such as $j = d$.)
 \end{proof}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.92\textwidth]{fig2_entropy_frontier.png}
-  \caption{Exact minimal entanglement entropy $E(\ket{\psi_{d, K}}) = h_2(d/K)$ (in bits, computed to 50 digits via \texttt{verify/hp\_check.py}) for Conjecture~M across $d \in \{3, 4, 5, 6, 8, 12\}$ and $j \in \{2, \dots, d\}$ ($K = d + j$), compared against the Holevo lower bound $\log_2(K/d)$ and the $1$ ebit threshold. Every state with $2 \le j \le d - 1$ operates strictly below $1$ ebit and lies identically on the universal master curve $h_2(d/K)$.}
+  \caption{Minimal entanglement entropy $E(\ket{\psi_{d, K}}) = h_2(d/K)$ (in bits, evaluated directly in 50-digit \texttt{mpmath} arithmetic by \texttt{verify/make\_figures.py}) for Conjecture~M across $d \in \{3, 4, 5, 6, 8, 12\}$ and $j \in \{2, \dots, d\}$ ($K = d + j$), compared against the Holevo lower bound $\log_2(K/d)$ and the $1$ ebit threshold. Every state with $2 \le j \le d - 1$ operates strictly below $1$ ebit and lies identically on the universal curve $h_2(d/K)$.}
   \label{fig:entropy}
 \end{figure}
 
-Table~\ref{tab:conjm} records exact minimal Schmidt spectra and 50-digit minimal entanglement entropies for $3 \le d \le 7$, illustrating the closed-form frontier proven by Theorem~\ref{thm:conjm} (including all cases $d \ge 5, 3 \le j \le d - 2$ previously unresolved in~\cite{MOR05,BGMW08}).
+Table~\ref{tab:conjm} records exact minimal Schmidt spectra and 50-digit minimal entanglement entropies for selected cases with $3 \le d \le 7$, illustrating the closed-form frontier established by Theorem~\ref{thm:conjm} (including intermediate cases $d \ge 5, 3 \le j \le d - 2$ left open in~\cite{MOR05,BGMW08}).
 
 \begin{table}[t]
 \centering
-\caption{Exact Conjecture~M minimal-entanglement states $\ket{\psi_{d, d+j}}$ ($3 \le d \le 7$, $2 \le j \le d$) proved unconditionally by Theorem~\ref{thm:conjm}. Columns $4$ and $5$ record whether the case was previously open after~\cite{BGMW08} and the minimal entanglement entropy $E(\ket{\psi_{d, d+j}}) = h_2(d/(d+j))$ in bits (50-digit \texttt{verify/hp\_check.py}, rounded to 8 decimal places).}
+\caption{Selected Conjecture~M minimal-entanglement states $\ket{\psi_{d, d+j}}$ ($3 \le d \le 7$, $2 \le j \le d - 1$) established by Theorem~\ref{thm:conjm}. Columns~$5$ and~$6$ record whether the case was previously open after~\cite{BGMW08} and the minimal entanglement entropy $E(\ket{\psi_{d, d+j}}) = h_2(d/(d+j))$ in bits (evaluated to 50 digits via \texttt{verify/hp\_check.py} and rounded to 8 decimal places).}
 \label{tab:conjm}
 \small
 \begin{tabular}{@{}cccccc@{}}
@@ -271,7 +276,7 @@ $7$ & $5$ & $12$ & $(7/12, 5/12)$ & \textbf{Newly proved (Thm.~\ref{thm:conjm})}
 
 \section{Naimark-Complement Rigidity and Trace Obstructions}\label{sec:obstruction}
 
-We now extend the analysis to every message count $N \in \{d, d+1, \dots, d^2\}$. Write Euclidean division $N = qd + r$ with $q = \lfloor N/d \rfloor \in \{1, \dots, d\}$ and $r = N - qd \in \{0, \dots, d - 1\}$. Among all sorted probability vectors $\lambda \in \Delta_{d-1}$ satisfying the WCSG bound $\lambda_0 \le d/N$, the unique majorization-maximal (and hence uniquely entropy-minimizing) vector is
+We now extend the analysis to every message count $N \in \{d, d+1, \dots, d^2\}$. Write Euclidean division $N = qd + r$ with $q = \lfloor N/d \rfloor \in \{1, \dots, d\}$ and $r = N - qd \in \{0, \dots, d - 1\}$. Among all sorted probability vectors $\lambda \in \Delta_{d-1}$ satisfying the WCSG bound $\lambda_0 \le d/N$, the unique Schur-minimal (majorization-maximal, entropy-minimizing) vector is
 \begin{equation}\label{eq:lam-min}
 \lambda^{\min}_{d, N} := (\underbrace{d/N, \dots, d/N}_{q\text{ times}}, \, r/N, \, 0, \dots, 0),
 \end{equation}
@@ -281,24 +286,25 @@ corresponding to the Schur-minimal boundary state $\ket{\psi_{d, N}^{\min}}$ in~
 \]
 so $\lambda \prec \lambda^{\min}_{d, N}$ with equality if and only if $\lambda = \lambda^{\min}_{d, N}$.
 
-\begin{theorem}[Naimark-complement rigidity and Master Trace-Obstruction Law]\label{thm:obstruction}
+\begin{theorem}[Naimark-complement rigidity and Trace-Obstruction Law]\label{thm:obstruction}
 Let $d \ge 2$ and $N = qd + r \in \{d, \dots, d^2\}$ with $q = \lfloor N/d \rfloor$ and $0 \le r \le d - 1$. Let $\ket{\psi_{d, N}^{\min}}$ be the Schur-minimal state~\eqref{eq:psi-min} with diagonal Schmidt matrix $\Lambda_{d, N}^{\min} = \diag(\lambda^{\min}_{d, N})$.
 \begin{enumerate}
-  \item[\textup{(a)}] \emph{Exact Naimark-complement characterization.} For a family of local unitaries $\{U_a\}_{a=0}^{N-1} \subset U(d)$, denote column $c$ of $U_a$ by $v^{(c)}_a := U_a\ket{c} \in \C^d$ and its $N \times N$ Gram matrix by $G^{(c)}_{ab} := \braket{v^{(c)}_a}{v^{(c)}_b}$. Then $\{U_a\}_{a=0}^{N-1}$ satisfies $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \delta_{ab}$ for all $0 \le a, b \le N - 1$ if and only if:
+  \item[\textup{(a)}] \emph{Exact Naimark-complement characterization.} For a family of local unitaries $\{U_a\}_{a=0}^{N-1} \subset U(d)$, denote column $c$ of $U_a$ by $v^{(c)}_a := U_a\ket{c} \in \C^d$ and its $N \times N$ Gram matrix by $G^{(c)}_{ab} := \braket{v^{(c)}_a}{v^{(c)}_b}$, for each active index $c \in \{0, \dots, q - 1\}$ (and also $c = q$ when $r \ge 1$). Then $\{U_a\}_{a=0}^{N-1}$ satisfies $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \delta_{ab}$ for all $0 \le a, b \le N - 1$ if and only if:
   \begin{enumerate}
     \item[\textup{(i)}] for each $c \in \{0, \dots, q - 1\}$, $P_c := \frac{d}{N} G^{(c)} \in M_N(\C)$ is a rank-$d$ orthogonal projection with constant diagonal $d/N$ (equivalently, $\{v^{(c)}_a\}_{a=0}^{N-1}$ is a unit-norm tight frame for $\C^d$ with frame operator $\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$), and $P_c P_{c'} = 0$ for all $0 \le c < c' \le q - 1$;
-    \item[\textup{(ii)}] when $r \ge 1$, $P_q := \frac{r}{N} G^{(q)} = I_N - \sum_{c=0}^{q-1} P_c$ is the complementary rank-$r$ orthogonal projection with constant diagonal $r/N$ (equivalently, $\{v^{(q)}_a\}_{a=0}^{N-1}$ is a unit-norm tight frame for an $r$-dimensional subspace $S \subseteq \C^d$ with frame operator $\sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger = \frac{N}{r} \Pi_S$, where $\Pi_S$ is the orthogonal projection onto $S$); and
-    \item[\textup{(iii)}] for every $a \in \{0, \dots, N - 1\}$, the vectors $\{v^{(c)}_a\}$ are pairwise orthogonal across $c$.
+    \item[\textup{(ii)}] when $r = 0$, $\sum_{c=0}^{q-1} P_c = I_N$; when $r \ge 1$, $P_q := \frac{r}{N} G^{(q)}$ equals the complementary rank-$r$ orthogonal projection $I_N - \sum_{c=0}^{q-1} P_c$ with constant diagonal $r/N$ (in particular, $\{v^{(q)}_a\}_{a=0}^{N-1}$ is a unit-norm tight frame for an $r$-dimensional subspace $S \subseteq \C^d$ with frame operator $\sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger = \frac{N}{r} \Pi_S$, where $\Pi_S$ is the orthogonal projection onto $S$, and $P_c P_q = 0$ for all $0 \le c \le q - 1$); and
+    \item[\textup{(iii)}] for every $a \in \{0, \dots, N - 1\}$, the active column vectors $\{v^{(c)}_a\}$ are pairwise orthogonal across $c$.
   \end{enumerate}
+  When $q + \mathbf{1}_{r \ge 1} < d$, the correspondence between active frame data $\{v^{(c)}_a\}$ and complete unitaries $U_a \in U(d)$ is many-to-one, since the inactive zero-weight columns of each $U_a$ may be chosen as any orthonormal completion in $\C^d$.
 
-  \item[\textup{(b)}] \emph{Master Trace-Obstruction Law.} Suppose $1 \le q \le d - 1$ and $1 \le r \le d - 1$. If $\ket{\psi_{d, qd+r}^{\min}}$ supports deterministic dense coding of $N = qd + r$ messages via arbitrary local CPTP encodings, then necessarily
+  \item[\textup{(b)}] \emph{General Trace-Obstruction Law.} Suppose $1 \le q \le d - 1$ and $1 \le r \le d - 1$, and let $\ket{\psi} \in \C^d \otimes \C^d$ be \emph{any} pure state whose largest $q$ Schmidt weights satisfy $\lambda_0 = \dots = \lambda_{q-1} = d/N$ (with arbitrary remaining nonnegative weights $\lambda_q, \dots, \lambda_{d-1}$ summing to $r/N$; in particular, $\ket{\psi} = \ket{\psi_{d, qd+r}^{\min}}$). If $\ket{\psi}$ supports deterministic dense coding of $N = qd + r$ messages via arbitrary local CPTP encodings, then necessarily
   \begin{equation}\label{eq:master-ineq}
   (d - q)\,r \ge d \qquad \Longleftrightarrow \qquad \frac{q}{d} + \frac{1}{r} \le 1.
   \end{equation}
 
-  \item[\textup{(c)}] \emph{Immediate impossibility zones.} Consequently, $\ket{\psi_{d, qd+r}^{\min}}$ cannot support $N = qd + r$ deterministic messages (under any local CPTP encodings) in any of the following regimes:
+  \item[\textup{(c)}] \emph{Immediate impossibility zones.} Consequently, whenever $(q, r)$ lies in the positive-remainder obstruction zone $\mathcal{O}_d = \{(q, r) : 1 \le q, r \le d - 1,\; (d - q)r < d\}$, no pure state with $\lambda_0 = \dots = \lambda_{q-1} = d/N$ (and in particular not $\ket{\psi_{d, qd+r}^{\min}}$) supports $N = qd + r$ deterministic messages under any local CPTP encodings. This includes:
   \begin{enumerate}
-    \item[\textup{(i)}] \emph{Unit remainder ($r = 1$):} every $N = qd + 1$ with $1 \le q \le d - 1$ (since $(d - q) \cdot 1 = d - q < d$), recovering~\cite[Proposition~1]{BGMW08} ($q = 1$) and~\cite[Theorem~1]{BC09} (all $1 \le q \le d - 1$).
+    \item[\textup{(i)}] \emph{Unit remainder ($r = 1$):} every $N = qd + 1$ with $1 \le q \le d - 1$ (since $(d - q) \cdot 1 = d - q < d$), recovering and extending to arbitrary CPTP encodings both~\cite[Proposition~II.3]{BGMW08} ($q = 1$, arbitrary tail spectrum) and~\cite[Theorem~1]{BC09} (all $1 \le q \le d - 1$, equal top $q$ weights with arbitrary tail spectrum).
     \item[\textup{(ii)}] \emph{Full top band ($q = d - 1$):} every $N = d^2 - d + r$ with $1 \le r \le d - 1$ (since $(d - (d - 1)) r = r < d$).
     \item[\textup{(iii)}] \emph{Intermediate obstructions ($r \ge 2$, $q \le d - 2$):} an infinite all-dimension family $(d, N) = (d, (d - 2)d + 2)$ for every $d \ge 5$ (where $q = d - 2$, $r = 2$, $(d - q)r = 4 < d$), beginning at $(d, N) = (5, 17)$ and $(6, 26)$.
   \end{enumerate}
@@ -306,39 +312,45 @@ Let $d \ge 2$ and $N = qd + r \in \{d, \dots, d^2\}$ with $q = \lfloor N/d \rflo
 \end{theorem}
 
 \begin{proof}
-\textbf{Part (a).} Sufficiency is immediate because $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \sum_{c=0}^{q-1} \frac{d}{N} G^{(c)}_{ab} + \mathbf{1}_{r \ge 1} \frac{r}{N} G^{(q)}_{ab} = (\sum_{c=0}^{q-1} P_c + \mathbf{1}_{r \ge 1} P_q)_{ab} = (I_N)_{ab} = \delta_{ab}$.
+\textbf{Part (a).} Sufficiency is immediate: when $r = 0$, $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \sum_{c=0}^{q-1} \frac{d}{N} G^{(c)}_{ab} = (\sum_{c=0}^{q-1} P_c)_{ab} = \delta_{ab}$; when $r \ge 1$, $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = (\sum_{c=0}^{q-1} P_c + P_q)_{ab} = (I_N)_{ab} = \delta_{ab}$. Conversely, any collection of pairwise orthonormal active columns $\{v^{(c)}_a\}$ extends (non-uniquely whenever $q + \mathbf{1}_{r \ge 1} < d$) to a unitary $U_a \in U(d)$ with identical inner products $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min})$.
 
-For necessity, suppose $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \delta_{ab}$ for all $a, b$, which in matrix form reads
+For necessity, suppose $\Tr(U_a^\dagger U_b \Lambda_{d, N}^{\min}) = \delta_{ab}$ for all $a, b$. Set $P_c := \frac{d}{N} G^{(c)} \ge 0$ for $0 \le c \le q - 1$, and when $r \ge 1$ set $P_q := \frac{r}{N} G^{(q)} \ge 0$. In matrix form,
 \begin{equation}\label{eq:gram-sum}
-\sum_{c=0}^{q-1} P_c + \mathbf{1}_{r \ge 1} P_q = I_N,
-\qquad P_c := \frac{d}{N} G^{(c)} \ge 0 \;\; (0 \le c < q),
-\qquad P_q := \frac{r}{N} G^{(q)} \ge 0.
+\sum_{c=0}^{q-1} P_c = I_N \quad (r = 0),
+\qquad\qquad
+\sum_{c=0}^{q-1} P_c + P_q = I_N \quad (r \ge 1).
 \end{equation}
-From~\eqref{eq:gram-sum} we have $0 \le P_c \le I_N$ for every $c$, so every nonzero eigenvalue of $P_c$ lies in $(0, 1]$ and hence $\Tr(P_c) \le \rank(P_c)$. For each $c \in \{0, \dots, q - 1\}$, the vectors $v^{(c)}_a$ lie in $\C^d$ and have unit norm, so $\rank(P_c) = \rank(G^{(c)}) \le d$ while $\Tr(P_c) = \frac{d}{N} \Tr(G^{(c)}) = \frac{d}{N} \cdot N = d$. Therefore $\rank(P_c) = d$ and all $d$ nonzero eigenvalues of $P_c$ must equal $1$; thus $P_c$ is a rank-$d$ orthogonal projection ($P_c^2 = P_c$). Letting $V_c \in M_{d \times N}(\C)$ be the matrix with columns $v^{(c)}_0, \dots, v^{(c)}_{N-1}$, we have $V_c^\dagger V_c = G^{(c)} = \frac{N}{d} P_c$, so the nonzero spectrum of $V_c V_c^\dagger = \sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger$ consists of $d$ eigenvalues equal to $N/d$; hence $\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$.
+From~\eqref{eq:gram-sum} we have $0 \le P_c \le I_N$ for every active $c$, so every nonzero eigenvalue of $P_c$ lies in $(0, 1]$ and hence $\Tr(P_c) \le \rank(P_c)$. For each $c \in \{0, \dots, q - 1\}$, the vectors $v^{(c)}_a$ lie in $\C^d$ and have unit norm, so $\rank(P_c) = \rank(G^{(c)}) \le d$ while $\Tr(P_c) = \frac{d}{N} \Tr(G^{(c)}) = \frac{d}{N} \cdot N = d$. Therefore $\rank(P_c) = d$ and all $d$ nonzero eigenvalues of $P_c$ must equal $1$; thus $P_c$ is a rank-$d$ orthogonal projection ($P_c^2 = P_c$). Letting $V_c \in M_{d \times N}(\C)$ be the matrix with columns $v^{(c)}_0, \dots, v^{(c)}_{N-1}$, we have $V_c^\dagger V_c = G^{(c)} = \frac{N}{d} P_c$, so the nonzero spectrum of $V_c V_c^\dagger = \sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger$ consists of $d$ eigenvalues equal to $N/d$; hence $\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$.
 
-Moreover, for any $0 \le c < c' \le q - 1$, from $P_c + P_{c'} \le I_N$ we obtain $P_c P_{c'} P_c \le P_c (I_N - P_c) P_c = 0$, hence $P_c P_{c'} = 0$. Therefore $Q := \sum_{c=0}^{q-1} P_c$ is an orthogonal projection of rank $qd$. When $r \ge 1$,~\eqref{eq:gram-sum} forces $P_q = I_N - Q$, which is an orthogonal projection of rank $N - qd = r$ with constant diagonal $r/N$. Setting $V_q := [v^{(q)}_0, \dots, v^{(q)}_{N-1}] \in M_{d \times N}(\C)$, we have $V_q^\dagger V_q = \frac{N}{r} P_q$, so $V_q V_q^\dagger = \sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger$ has $r$ eigenvalues equal to $N/r$ and $d - r$ eigenvalues equal to $0$; thus $V_q V_q^\dagger = \frac{N}{r} \Pi_S$ where $S := \operatorname{ran}(V_q) \subseteq \C^d$ has dimension $r$. Condition~(iii) holds because $U_a \in U(d)$ has orthonormal columns.
+Moreover, for any $0 \le c < c' \le q - 1$, from $P_c + P_{c'} \le I_N$ we obtain $P_c P_{c'} P_c \le P_c (I_N - P_c) P_c = 0$, hence $P_c P_{c'} = 0$. Therefore $Q := \sum_{c=0}^{q-1} P_c$ is an orthogonal projection of rank $qd$. When $r = 0$,~\eqref{eq:gram-sum} gives $Q = I_N$. When $r \ge 1$,~\eqref{eq:gram-sum} forces $P_q = I_N - Q$, which is an orthogonal projection of rank $N - qd = r$ with constant diagonal $r/N$ satisfying $P_c P_q = 0$ for all $0 \le c \le q - 1$. Setting $V_q := [v^{(q)}_0, \dots, v^{(q)}_{N-1}] \in M_{d \times N}(\C)$, we have $V_q^\dagger V_q = \frac{N}{r} P_q$, so $V_q V_q^\dagger = \sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger$ has $r$ eigenvalues equal to $N/r$ and $d - r$ eigenvalues equal to $0$; thus $V_q V_q^\dagger = \frac{N}{r} \Pi_S$ where $S := \operatorname{ran}(V_q) \subseteq \C^d$ has dimension $r$. Condition~(iii) holds because $U_a \in U(d)$ has orthonormal columns.
 
-\textbf{Part (b).} Assume $\ket{\psi_{d, qd+r}^{\min}}$ supports $N = qd + r$ messages via local CPTP maps ($1 \le q, r \le d - 1$). Since $\lambda_0 = d/N$, Theorem~\ref{thm:cptp-collapse}(b) supplies $N$ local unitaries $\{U_a\}_{a=0}^{N-1} \subset U(d)$ realizing~\eqref{eq:unitary-orth}. By part~(a), for each $c \in \{0, \dots, q - 1\}$ the frame operator is $\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$, and for column $q$ the frame operator is $\sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger = \frac{N}{r} \Pi_S$ for an $r$-dimensional subspace $S \subseteq \C^d$.
+\textbf{Part (b).} Assume $\ket{\psi}$ has $\lambda_0 = \dots = \lambda_{q-1} = d/N$ and $\sum_{c=q}^{d-1} \lambda_c = r/N$ ($1 \le q, r \le d - 1$), and supports $N = qd + r$ messages via local CPTP maps. Since $\lambda_0 = d/N$, Theorem~\ref{thm:cptp-collapse}(b) supplies $N$ local unitaries $\{U_a\}_{a=0}^{N-1} \subset U(d)$ realizing~\eqref{eq:unitary-orth}. Writing $P_c := \frac{d}{N} G^{(c)} \ge 0$ for $0 \le c \le q - 1$ and $R := \sum_{c=q}^{d-1} \lambda_c G^{(c)} \ge 0$, orthogonality~\eqref{eq:unitary-orth} reads
+\[
+\sum_{c=0}^{q-1} P_c + R = I_N.
+\]
+By the exact rank-and-trace argument of Part~(a), each $P_c$ ($0 \le c \le q - 1$) is a rank-$d$ orthogonal projection with $\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$, and $P_c P_{c'} = 0$ for $0 \le c < c' \le q - 1$. Hence $R = I_N - \sum_{c=0}^{q-1} P_c$ is an orthogonal projection of rank $N - qd = r$.
 
-For every $a \in \{0, \dots, N - 1\}$, because $v^{(0)}_a, \dots, v^{(q)}_a$ are $q + 1$ orthonormal columns of $U_a \in U(d)$, Bessel's operator inequality gives
+Because $\sum_{c=q}^{d-1} \lambda_c = r/N > 0$, there exists at least one tail index $c_* \in \{q, \dots, d - 1\}$ with $\lambda_{c_*} > 0$. Since every summand $\lambda_c G^{(c)}$ is positive semidefinite, we have $0 \le \lambda_{c_*} G^{(c_*)} \le R$. Consequently $\ker(R) \subseteq \ker(G^{(c_*)})$, so $\operatorname{ran}(G^{(c_*)}) \subseteq \operatorname{ran}(R)$ and hence $s := \rank(G^{(c_*)}) \le \rank(R) = r$. Let $V_{c_*} := [v^{(c_*)}_0, \dots, v^{(c_*)}_{N-1}] \in M_{d \times N}(\C)$ and $S := \operatorname{ran}(V_{c_*}) \subseteq \C^d$. Then $\dim S = \rank(V_{c_*}) = \rank(V_{c_*}^\dagger V_{c_*}) = \rank(G^{(c_*)}) = s \in \{1, \dots, r\}$ (note $s \ge 1$ since $\|v^{(c_*)}_0\| = 1$), and every vector $v^{(c_*)}_a$ lies in $S$, so $\Pi_S v^{(c_*)}_a = v^{(c_*)}_a$.
+
+For every $a \in \{0, \dots, N - 1\}$, because $v^{(0)}_a, \dots, v^{(q-1)}_a, v^{(c_*)}_a$ are $q + 1$ orthonormal columns of $U_a \in U(d)$, Bessel's operator inequality gives
 \begin{equation}\label{eq:bessel-op}
-\sum_{c=0}^{q-1} v^{(c)}_a (v^{(c)}_a)^\dagger + v^{(q)}_a (v^{(q)}_a)^\dagger \le I_d.
+\sum_{c=0}^{q-1} v^{(c)}_a (v^{(c)}_a)^\dagger + v^{(c_*)}_a (v^{(c_*)}_a)^\dagger \le I_d.
 \end{equation}
 Compressing~\eqref{eq:bessel-op} by $\Pi_S$, summing over all $a = 0, \dots, N - 1$, and taking the trace yields
 \begin{align}
 \sum_{c=0}^{q-1} \Tr\!\left(\Pi_S \Bigl(\sum_{a=0}^{N-1} v^{(c)}_a (v^{(c)}_a)^\dagger\Bigr) \Pi_S\right)
-+ \Tr\!\left(\Pi_S \Bigl(\sum_{a=0}^{N-1} v^{(q)}_a (v^{(q)}_a)^\dagger\Bigr) \Pi_S\right)
-&\le \sum_{a=0}^{N-1} \Tr(\Pi_S) = N r. \label{eq:trace-step}
++ \sum_{a=0}^{N-1} \bigl\|\Pi_S v^{(c_*)}_a\bigr\|^2
+&\le \sum_{a=0}^{N-1} \Tr(\Pi_S) = N s. \label{eq:trace-step}
 \end{align}
-Evaluating the left-hand side via part~(a) gives
+Evaluating the left-hand side via $\sum_a v^{(c)}_a (v^{(c)}_a)^\dagger = \frac{N}{d} I_d$ and $\|\Pi_S v^{(c_*)}_a\|^2 = \|v^{(c_*)}_a\|^2 = 1$ gives
 \[
-q \cdot \frac{N}{d} \Tr(\Pi_S) + \frac{N}{r} \Tr(\Pi_S) = \frac{q N r}{d} + N \le N r.
+q \cdot \frac{N}{d} \Tr(\Pi_S) + N = \frac{q N s}{d} + N \le N s.
 \]
-Dividing by $N > 0$ and multiplying by $d > 0$ gives $qr + d \le dr$, which rearranges identically to $(d - q)r \ge d$, proving~\eqref{eq:master-ineq}. Part~(c) follows immediately by substituting $r = 1$, $q = d - 1$, and $(q, r) = (d - 2, 2)$ ($d \ge 5$) into~\eqref{eq:master-ineq}.
+Dividing by $N > 0$ and multiplying by $d > 0$ gives $qs + d \le ds$, i.e., $(d - q)s \ge d$. Since $d - q \ge 1$ and $s \le r$, it follows that $(d - q)r \ge (d - q)s \ge d$, proving~\eqref{eq:master-ineq}. Part~(c) follows immediately by substituting $r = 1$, $q = d - 1$, and $(q, r) = (d - 2, 2)$ ($d \ge 5$) into~\eqref{eq:master-ineq}.
 \end{proof}
 
 \begin{remark}
-Notice how Theorem~\ref{thm:obstruction}(b) geometrically sharpens the $r = 1$ mechanism: when $r = 1$, $S$ is one-dimensional and $\Pi_S$ is annihilated by every $v^{(0)}_a$, giving $\frac{N}{d} + N \le N$ (contradiction). For general $r \ge 2$, the remainder columns $v^{(q)}_a$ consume one full unit of trace inside the $r$-dimensional subspace $S$ for every $a$, leaving only $(r - 1)N$ units of trace in $S$ to accommodate $q$ full tight frames, each of which inevitably deposits $\frac{N r}{d}$ units of trace into $S$. Whenever $q \frac{N r}{d} > (r - 1)N$, i.e., $(d - q)r < d$, no unitary completion exists.
+Notice how Theorem~\ref{thm:obstruction}(b) geometrically generalizes the $r = 1$ mechanism: when $r = 1$, $S$ is one-dimensional ($s = 1$) and $\Pi_S v^{(0)}_a = 0$ for every $a$, giving $\frac{N}{d} + N \le N$ (contradiction). For general $r \ge 2$, any active tail column $v^{(c_*)}_a$ consumes one full unit of trace inside its $s$-dimensional span $S$ ($s \le r$) for every $a$, leaving only $(s - 1)N$ units of trace in $S$ to accommodate $q$ full tight frames, each of which inevitably deposits $\frac{N s}{d}$ units of trace into $S$. Whenever $(d - q)r < d$, we also have $(d - q)s < d$, so $q \frac{N s}{d} > (s - 1)N$ and no unitary completion exists.
 \end{remark}
 
 \section{Unistochastic Shift-Fourier Criterion and Multi-Block Realizability}\label{sec:multiblock}
@@ -360,9 +372,9 @@ Let $d \ge 2$, $N \ge d$, $\omega := e^{2\pi i/N}$, and $\Lambda = \diag(\lambda
   \qquad (\forall\, t \in \Z_N).
   \end{equation}
 
-  \item[\textup{(b)}] \emph{Closed-form multi-block Schur-minimal realizations.} The Schur-minimal state $\ket{\psi_{d, qd+r}^{\min}}$ supports deterministic dense coding of $N = qd + r$ local unitaries in closed form in each of the following regimes:
+  \item[\textup{(b)}] \emph{Explicit multi-block Schur-minimal realizations.} The Schur-minimal state $\ket{\psi_{d, qd+r}^{\min}}$ supports deterministic dense coding of $N = qd + r$ local unitaries of the form~\eqref{eq:shift-fourier-Ua} in each of the following regimes (with $W = F_d$ explicit in full in Case~(i), and explicit orthonormal active columns extended to $W \in U(d)$ by deterministic Gram-Schmidt completion on the standard basis in Cases~(ii) and~(iii)):
   \begin{enumerate}
-    \item[\textup{(i)}] \emph{Exact multiples ($r = 0$):} every $d \ge 2$ and every $q \in \{1, \dots, d\}$ ($N = qd$), via $W = F_d$ (the $d \times d$ DFT matrix), $f_k = k$, and $b_c = c d$ ($0 \le c \le q - 1$).
+    \item[\textup{(i)}] \emph{Exact multiples ($r = 0$):} every $d \ge 2$ and every $q \in \{1, \dots, d\}$ ($N = qd$), via $W = F_d$ (the $d \times d$ DFT matrix), $f_k = k$, and $b_c = c d$ ($0 \le c \le q - 1$, with $b_c = 0$ for $c \ge q$).
     \item[\textup{(ii)}] \emph{Flat-Fourier multi-block regime:} every $d \ge 4$, every $2 \le r \le d - 2$, and every $1 \le q \le \min(r - 1, d - r)$.
     \item[\textup{(iii)}] \emph{Double-block $r = 2$ family ($N = 2d + 2$):} every $d \ge 4$ with $(q, r) = (2, 2)$.
   \end{enumerate}
@@ -379,13 +391,13 @@ Let $d \ge 2$, $N \ge d$, $\omega := e^{2\pi i/N}$, and $\Lambda = \diag(\lambda
 \end{align*}
 Let $g_t$ denote the parenthesized bucket sum. The sequence $(g_t)_{t=0}^{N-1}$ has discrete Fourier transform $\hat{g}_\delta = \sum_{t=0}^{N-1} g_t \omega^{\delta t}$ ($\delta \in \Z_N$). By Fourier inversion on $\Z_N$, $\hat{g}_\delta = \delta_{0, \delta}$ for all $\delta \in \Z_N$ holds if and only if $g_t = 1/N$ for all $t \in \Z_N$.
 
-\textbf{Part (b).} Throughout, set $f_k = k$ ($0 \le k \le d - 1$) and $b_c = cd$ ($0 \le c \le q$). By unique Euclidean division $t = cd + k$ ($0 \le t < N$), condition~\eqref{eq:bucket-balance} holds for $\lambda^{\min}_{d, qd+r}$ whenever $W \in U(d)$ satisfies:
+\textbf{Part (b).} Set $f_k = k$ ($0 \le k \le d - 1$), $b_c = cd$ for $0 \le c \le q - 1$, $b_q = qd$ when $r \ge 1$, and $b_c = 0$ for all remaining inactive indices $c \ge q + \mathbf{1}_{r \ge 1}$. By unique Euclidean division $t = cd + k$ ($0 \le t < N$), condition~\eqref{eq:bucket-balance} holds for $\lambda^{\min}_{d, qd+r}$ whenever $W \in U(d)$ satisfies:
 \begin{equation}\label{eq:flat-cols}
 |W_{k, c}|^2 = \frac{1}{d} \;\; (0 \le c \le q - 1,\; 0 \le k \le d - 1),
 \qquad
 |W_{k, q}|^2 = \begin{cases} 1/r, & 0 \le k \le r - 1, \\ 0, & r \le k \le d - 1 \end{cases}
 \end{equation}
-(omitting the $c = q$ condition when $r = 0$). Since any orthonormal set of $q + \mathbf{1}_{r \ge 1} \le d$ columns in $\C^d$ extends to a unitary $W \in U(d)$, it suffices to exhibit orthonormal columns $w^{(0)}, \dots, w^{(q-1)}$ (and $w^{(q)}$ if $r \ge 1$) satisfying~\eqref{eq:flat-cols}.
+(omitting the $c = q$ condition when $r = 0$). Since any orthonormal set of $q + \mathbf{1}_{r \ge 1} \le d$ active columns in $\C^d$ extends deterministically (e.g., via Gram-Schmidt orthonormalization on the standard basis $\ket{0}, \dots, \ket{d-1}$) to a unitary $W \in U(d)$, and since the inactive zero-weight columns do not enter~\eqref{eq:bucket-balance}, it suffices to exhibit orthonormal active columns $w^{(0)}, \dots, w^{(q-1)}$ (and $w^{(q)}$ if $r \ge 1$) satisfying~\eqref{eq:flat-cols}.
 
 \emph{Case (i) ($r = 0$):} The $d \times d$ DFT matrix $(F_d)_{k,c} = d^{-1/2} e^{2\pi i k c / d}$ is unitary and satisfies $|(F_d)_{k,c}|^2 = 1/d$ for all $k, c$.
 
@@ -395,7 +407,7 @@ w^{(0)}_k &= \frac{1}{\sqrt{d}} \quad (0 \le k \le d - 1), \\
 w^{(m)}_k &= \begin{cases} \frac{1}{\sqrt{d}}\,\eta^{(m+1)k}, & 0 \le k \le r - 1, \\ \frac{1}{\sqrt{d}}\,\zeta^{m(k - r)}, & r \le k \le d - 1, \end{cases} \qquad (1 \le m \le q - 1), \\
 w^{(q)}_k &= \begin{cases} \frac{1}{\sqrt{r}}\,\eta^k, & 0 \le k \le r - 1, \\ 0, & r \le k \le d - 1. \end{cases}
 \end{align*}
-Since $q \le r - 1$, the indices $0, 1, 2, \dots, q$ are pairwise distinct modulo $r$ (as $q \le r - 1$ implies $2 \le m + 1 \le q \le r - 1$, distinct from both $0$ and $1$). Since $q \le s$, the indices $0, 1, \dots, q - 1$ are pairwise distinct modulo $s$. Therefore every pair of columns is orthogonal separately on the top block $\C^r$ and on the bottom block $\C^s$, and every column satisfies~\eqref{eq:flat-cols}.
+Since $q \le r - 1$, the indices $0, 1, 2, \dots, q$ are pairwise distinct modulo $r$ (as $2 \le m + 1 \le q \le r - 1$, distinct from both $0$ and $1$). Since $q \le s$, the indices $0, 1, \dots, q - 1$ are pairwise distinct modulo $s$. Therefore every pair of columns is orthogonal separately on the top block $\C^r$ and on the bottom block $\C^s$, and every column satisfies~\eqref{eq:flat-cols}.
 
 \emph{Case (iii) ($q = 2, r = 2, d \ge 4$):} Set $s := d - 2 \ge 2$. Take $w^{(0)}_k = d^{-1/2}$ ($0 \le k \le d - 1$) and $w^{(2)} = (2^{-1/2}, -2^{-1/2}, 0, \dots, 0)^T$, which are orthonormal. For $w^{(1)}$, set $w^{(1)}_0 = w^{(1)}_1 = d^{-1/2}$ (ensuring $\braket{w^{(2)}}{w^{(1)}} = (1 - 1)/\sqrt{2d} = 0$) and $w^{(1)}_{2+m} = y_m / \sqrt{d}$ ($0 \le m \le s - 1$), where $(y_0, \dots, y_{s-1})$ are unit-modulus complex numbers summing to $-2$:
 \[
@@ -410,12 +422,12 @@ In all three subcases $|y_m| = 1$ for every $m$ and $\sum_{m=0}^{s-1} y_m = -2$,
 
 \section{Boundary Saturation Inside the Obstruction Zone}\label{sec:separation}
 
-Theorem~\ref{thm:obstruction}(b) proves that whenever $(d - q)r < d$, the Schur-minimal state $\ket{\psi_{d, N}^{\min}}$ cannot support $N = qd + r$ messages. A natural structural question is whether the WCSG boundary $\lambda_0 = d/N$ itself becomes unreachable in that zone, or whether non-Schur-minimal states with $\lambda_0 = d/N$ still achieve $N$ messages. Theorem~\ref{thm:separation} proves a sharp separation across all even dimensions $d \ge 4$ and in the smallest odd obstruction case $(d, N) = (3, 7)$.
+Theorem~\ref{thm:obstruction}(b) proves that whenever $(q, r) \in \mathcal{O}_d$, i.e., $1 \le q, r \le d - 1$ and $(d - q)r < d$, neither the Schur-minimal state $\ket{\psi_{d, N}^{\min}}$ nor any other state with $\lambda_0 = \dots = \lambda_{q-1} = d/N$ can support $N = qd + r$ messages. A natural structural question is whether the WCSG boundary $\lambda_0 = d/N$ itself becomes unreachable in $\mathcal{O}_d$, or whether non-Schur-minimal states with $\lambda_0 = d/N$ still achieve $N$ messages. Generalizing the $(d, N) = (4, 10)$ paired-weight block precursor of Beran and Cohen~\cite{BC08} to all even dimensions, Theorem~\ref{thm:separation} constructs explicit boundary-saturating families across all even $d \ge 4$ and establishes a separation between $\lambda_0 = d/N$ saturation and Schur-minimality inside $\mathcal{O}_d$ for every even $d \ge 4$ as well as for the smallest odd obstruction case $(d, N) = (3, 7)$.
 
-\begin{theorem}[Sharp separation between $\lambda_0 = d/N$ saturation and Schur-minimality]\label{thm:separation}
+\begin{theorem}[Boundary saturation and separation from Schur-minimality inside $\mathcal{O}_d$]\label{thm:separation}
 \mbox{}
 \begin{enumerate}
-  \item[\textup{(a)}] \emph{All-even-dimension $SU(2)$-block Naimark construction.} Let $d = 2k$ with integer $k \ge 2$, and let $M \in \{4, 5, \dots, 4k\}$, giving message count $N = kM \in \{2d, 2d + k, \dots, d^2\}$. Define the canonical partition $M = \sum_{s=0}^{k-1} m_s$ by
+  \item[\textup{(a)}] \emph{All-even-dimension $SU(2)$-block Naimark construction.} Let $d = 2k$ with integer $k \ge 2$, and let $M \in \{4, 5, \dots, 4k\}$, giving message count $N = kM \in \{2d, 2d + k, \dots, d^2\}$. Define the canonical partition $M = \sum_{s=0}^{k-1} m_s$ as follows: if $M = 4k$, set $m_s := 4$ for all $0 \le s \le k - 1$; if $4 \le M \le 4k - 1$, set
   \[
   m_s := \begin{cases}
     4, & 0 \le s < \lfloor M/4 \rfloor, \\
@@ -427,9 +439,15 @@ Theorem~\ref{thm:obstruction}(b) proves that whenever $(d - q)r < d$, the Schur-
   \[
   \lambda_{2s} = \lambda_{2s+1} = \frac{m_s}{2M} \qquad (s = 0, 1, \dots, k - 1).
   \]
-  Then $\lambda_0 = 2/M = d/N$, and there exist $N = kM$ explicit block-permutation $SU(2)$ local unitaries supporting deterministic dense coding of $N$ messages on $\ket{\psi_{2k, kM}^{\mathrm{blk}}}$. In particular, for every even $d = 2k \ge 4$, choosing $M = 4k - 1$ yields $N = d^2 - d/2$ ($q = d - 1, r = d/2$), where Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{d, N}^{\min}}$ yet $\ket{\psi_{2k, k(4k-1)}^{\mathrm{blk}}}$ saturates $\lambda_0 = d/N$.
+  Then $\lambda_0 = 2/M = d/N$, and there exist $N = kM$ explicit block-permutation $SU(2)$ local unitaries supporting deterministic dense coding of $N$ messages on $\ket{\psi_{2k, kM}^{\mathrm{blk}}}$.
 
-  \item[\textup{(b)}] \emph{Exact odd-dimension separation at $(d, N) = (3, 7)$.} At $(d, N) = (3, 7)$ ($q = 2, r = 1$), Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{3, 7}^{\min}}$ with spectrum $(3/7, 3/7, 1/7)$, whereas the pure state with spectrum $\lambda = (3/7, 2/7, 2/7)$ saturates $\lambda_0 = 3/7$ via $U_a = D^a W_{3,7} \Phi_a \in U(3)$ ($a = 0, \dots, 6$), where $D = \diag(1, \omega, \omega^2)$ ($\omega = e^{2\pi i/7}$), $\Phi_a = \diag(1, \omega^{3a}, \omega^{4a})$, and
+  Moreover, Euclidean division of $N = kM$ by $d = 2k$ yields $q = \lfloor M/2 \rfloor$ and $r = 0$ ($M$ even) or $r = k$ ($M$ odd). Consequently:
+  \begin{itemize}
+    \item When $4 \mid M$, $\ket{\psi_{2k, kM}^{\mathrm{blk}}}$ coincides with the Schur-minimal state $\ket{\psi_{d, N}^{\min}}$.
+    \item Among $M \in \{4, \dots, 4k\}$, the pair $(q, r)$ lies in the obstruction zone $\mathcal{O}_d$ if and only if $M = 4k - 1$, giving $N = d^2 - d/2$ ($q = d - 1, r = d/2$). Thus for every even $d = 2k \ge 4$, Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{d, d^2 - d/2}^{\min}}$ whereas $\ket{\psi_{2k, k(4k-1)}^{\mathrm{blk}}}$ saturates $\lambda_0 = d/N$.
+  \end{itemize}
+
+  \item[\textup{(b)}] \emph{Exact odd-dimension separation at $(d, N) = (3, 7)$.} At $(d, N) = (3, 7)$ ($(q, r) = (2, 1) \in \mathcal{O}_3$), Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{3, 7}^{\min}}$ with spectrum $(3/7, 3/7, 1/7)$, whereas the pure state with spectrum $\lambda = (3/7, 2/7, 2/7)$ saturates $\lambda_0 = 3/7$ via $U_a = D^a W_{3,7} \Phi_a \in U(3)$ ($a = 0, \dots, 6$), where $D = \diag(1, \omega, \omega^2)$ ($\omega = e^{2\pi i/7}$), $\Phi_a = \diag(1, \omega^{3a}, \omega^{4a})$, and
   \begin{equation}\label{eq:W37}
   W_{3, 7} = \begin{pmatrix}
     \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{2}} & \frac{\sqrt{6} + 4\sqrt{3}\,i}{18} \\[4pt]
@@ -447,7 +465,7 @@ Theorem~\ref{thm:obstruction}(b) proves that whenever $(d - q)r < d$, the Schur-
 \end{theorem}
 
 \begin{proof}
-\textbf{Part (a).} Since $4 \le M \le 4k$, we have $1 \le \lfloor M/4 \rfloor \le k$, so $m_0 = 4$, $0 \le m_s \le 4$ for every $s$, and $\sum_{s=0}^{k-1} m_s = M$. Hence $\sum_{c=0}^{2k-1} \lambda_c = \sum_{s=0}^{k-1} 2 \cdot \frac{m_s}{2M} = 1$, and $\lambda_0 = \frac{4}{2M} = \frac{2}{M} = \frac{2k}{kM} = \frac{d}{N}$. Moreover, every $m_s$ with $s \neq \lfloor M/4 \rfloor$ is either $0$ or $4$ (even), while $m_{\lfloor M/4 \rfloor} \equiv M \pmod 2$; thus the number of odd parts among $m_0, \dots, m_{k-1}$ is $1$ when $M$ is odd and $0$ when $M$ is even.
+\textbf{Part (a).} Since $4 \le M \le 4k$, we have $m_0 = 4$, $0 \le m_s \le 4$ for every $0 \le s \le k - 1$, and $\sum_{s=0}^{k-1} m_s = M$. Hence $\sum_{c=0}^{2k-1} \lambda_c = \sum_{s=0}^{k-1} 2 \cdot \frac{m_s}{2M} = 1$, and $\lambda_0 = \frac{4}{2M} = \frac{2}{M} = \frac{2k}{kM} = \frac{d}{N}$. When $M = 4k$, every $m_s = 4$ is even, so there are zero odd parts. When $4 \le M \le 4k - 1$, we have $1 \le \lfloor M/4 \rfloor \le k - 1$; every $m_s$ with $s \neq \lfloor M/4 \rfloor$ is $4$ or $0$ (even), while $m_{\lfloor M/4 \rfloor} = M \bmod 4 \equiv M \pmod 2$. Thus in all cases the number of odd parts among $m_0, \dots, m_{k-1}$ is $1$ when $M$ is odd and $0$ when $M$ is even.
 
 Consider the real orthonormal Fourier basis of $\R^M$:
 \begin{itemize}
@@ -472,7 +490,7 @@ is exact unitary and satisfies $\frac{1}{2}\Tr(A(u)^\dagger A(v)) = \langle u, v
 = \sum_{s=0}^{k-1} \frac{m_s}{M}\,\langle u^{(s)}_a, u^{(s)}_b \rangle_{\R^4}
 = \delta_{ab}.
 \]
-When $M = 4k - 1$, we have $N = 4k^2 - k = d^2 - d/2 = (d - 1)d + d/2$, so $q = d - 1$ and $r = d/2 \in [1, d - 1]$, giving $(d - q)r = d/2 < d$, whence Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{d, N}^{\min}}$.
+For the Euclidean-division classification of $N = kM$ modulo $d = 2k$: if $M = 2q$ is even then $N = qd$ ($r = 0$, outside $\mathcal{O}_d$), and if moreover $4 \mid M$ then all nonzero $m_s$ equal $4$, so $\lambda_{2s} = \lambda_{2s+1} = 2/M = d/N$ for $0 \le s < q/2$, matching $\lambda^{\min}_{2k, kM}$. If $M = 2q + 1$ is odd ($2 \le q \le 2k - 1$), then $N = qd + k$ ($r = k$), so $(d - q)r < d$ is equivalent to $(2k - q)k < 2k$, i.e., $2k - q < 2$, which holds if and only if $q = 2k - 1$, i.e., $M = 4k - 1$ ($N = 4k^2 - k = d^2 - d/2$). At $M = 4k - 1$, $(q, r) = (d - 1, d/2) \in \mathcal{O}_d$, so Theorem~\ref{thm:obstruction}(b) forbids $\ket{\psi_{d, N}^{\min}}$.
 
 \textbf{Part (b).} In $W_{3,7}$ of~\eqref{eq:W37}, column $0$ is $w^{(0)} = 3^{-1/2}(1, 1, 1)^T$, column $1$ is $w^{(1)} = (2^{-1/2}, (-\sqrt{2}+i)/3, (-1 - i\sqrt{2})/(3\sqrt{2}))^T$, and column $2$ is the conjugate cross product $w^{(2)} = \overline{w^{(0)}} \times \overline{w^{(1)}}$. Direct arithmetic verifies $\|w^{(0)}\|^2 = 1$,
 \[
@@ -496,7 +514,7 @@ By Theorem~\ref{thm:multiblock}(a), $\{U_a\}_{a=0}^6 \subset U(3)$ satisfies $\T
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\textwidth]{fig1_phase_diagram.png}
-  \caption{Complete exact $(d, N)$ classification atlas of Schur-minimal boundary states $\ket{\psi_{d, N}^{\min}}$ for $2 \le d \le 12$ and $d \le N \le d^2$ (583 pairs, certified in zero-float arithmetic by \texttt{verify/verify\_zero\_float.py}). Green cells represent Conjecture~M (Theorem~\ref{thm:conjm}), blue and teal cells represent exact DFT and multi-block realizations (Theorem~\ref{thm:multiblock}(b)), orange/red/crimson cells represent the three forbidden zones of Theorem~\ref{thm:obstruction}(b) (including the brand-new intermediate crimson zone starting at $(5, 17)$), and gold stars mark explicit Theorem~\ref{thm:separation} witnesses where $\lambda_0 = d/N$ is saturated despite Schur-minimality being forbidden.}
+  \caption{Partial $(d, N)$ classification atlas of Schur-minimal boundary states $\ket{\psi_{d, N}^{\min}}$ for $2 \le d \le 12$ and $d \le N \le d^2$ ($583$ pairs, enumerated in exact integer arithmetic by \texttt{verify/verify\_zero\_float.py}). Green cells mark Conjecture~M realizations (Theorem~\ref{thm:conjm}, $55$ pairs with $q = 1, r \ge 2$), blue and teal cells mark exact DFT and multi-block realizations (Theorem~\ref{thm:multiblock}(b), $77$ and $79$ pairs), orange, red, and crimson cells mark the three forbidden zones in $\mathcal{O}_d$ (Theorem~\ref{thm:obstruction}(b), $66$, $55$, and $35$ pairs, including the intermediate crimson zone starting at $(5, 17)$), warm neutral sand cells mark pairs passing $(d - q)r \ge d$ that remain unresolved by the constructions in this paper ($216$ pairs, beginning at $(4, 11)$), and gold stars mark explicit Theorem~\ref{thm:separation} witnesses where $\lambda_0 = d/N$ is saturated inside $\mathcal{O}_d$.}
   \label{fig:atlas}
 \end{figure}
 
@@ -504,7 +522,7 @@ Table~\ref{tab:separation} compares the forbidden Schur-minimal states against o
 
 \begin{table}[t]
 \centering
-\caption{Sharp separation witnesses from Theorem~\ref{thm:separation} inside the obstruction zone $(d - q)r < d$ of Theorem~\ref{thm:obstruction}(b). Here $\Delta := (d - q)r - d < 0$, and entanglement entropies (in bits) are computed to 50 digits by \texttt{verify/hp\_check.py} (rounded to 8 decimal places).}
+\caption{Separation witnesses from Theorem~\ref{thm:separation} inside the positive-remainder obstruction zone $\mathcal{O}_d$ of Theorem~\ref{thm:obstruction}(b). Here $\Delta := (d - q)r - d < 0$, entanglement entropies (in bits) are evaluated to 50 digits via \texttt{verify/hp\_check.py} (rounded to 8 decimal places), exact mathematical Gram errors are $0$, and the rightmost column records the reference max-entry residual $\|G - I_N\|_{\max}$ from 50-digit \texttt{mpmath} matrix assembly.}
 \label{tab:separation}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -519,41 +537,71 @@ $(6, 33)$ & $(5, 3)$ & $-3$ & $2/11$ & $(2/11, 2/11, 2/11, 2/11, 3/22, 3/22)$ & 
 \end{tabular}
 \end{table}
 
-\section{Independent Multi-Layer Verification Summary}\label{sec:verification}
+\section{Supplementary Verification Scope and Summary}\label{sec:verification}
 
-All proofs in Sections~2 to~5 are complete and self-contained on paper. To eliminate algebraic or numerical transcription risk, every theorem is additionally backed by four strictly separated verification layers in the public MIT-licensed companion repository (\url{https://github.com/lluiseriksson/mozes-dense-coding}):
+All five theorems in Sections~2 to~6 are proved analytically in full in the text above; the mathematical validity of the results rests solely on those analytical proofs. To assist independent reproduction and guard against algebraic or numerical transcription errors, a public MIT-licensed companion repository (\url{https://github.com/lluiseriksson/mozes-dense-coding}) provides four supplementary computational verification layers (plus a fifth figure/parity/packaging layer), whose exact scope per theorem is documented in Table~\ref{tab:scope}. In particular, the CPTP operator theory of Theorem~\ref{thm:cptp-collapse} and the complex Hilbert-space linear algebra of Theorems~\ref{thm:conjm} through~\ref{thm:separation} are proved analytically on paper and are not formalized in Lean~4; the Lean~4 development formalizes the all-dimension integer/rational arithmetic, majorization, and bucket-cover identities.
+
+\begin{table}[t]
+\centering
+\caption{Theorem-by-theorem verification scope matrix distinguishing the full analytical proofs in Sections~2 to~6 from the finite-range symbolic, 50-digit numerical, and arithmetic Lean~4.36.0 checks supplied in the companion repository.}
+\label{tab:scope}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}%
+>{\raggedright\arraybackslash}p{2.0cm}%
+>{\raggedright\arraybackslash}p{2.6cm}%
+>{\raggedright\arraybackslash}p{3.4cm}%
+>{\raggedright\arraybackslash}p{2.8cm}%
+>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Theorem & Analytical proof (this paper) & Exact \texttt{verify\_zero\_float.py} (finite ranges) & 50-digit \texttt{hp\_check.py} & Lean~4.36.0 (\texttt{Init}-only, arithmetic/list layer) \\
+\midrule
+Thm.~\ref{thm:cptp-collapse} (WCSG \& collapse) & Full CPTP operator proof, all $d \ge 2$ & None (covered in pytest positive check for $d = 3, 4$) & None & None (operator theory not formalized) \\
+Thm.~\ref{thm:conjm} (Conj.~M) & Full closed-form unitary \& majorization proof, all $d \ge 2$ & SymPy unitarity ($15$ pairs, $2 \le d \le 6$); cyclic identity \& bucket check ($66$ pairs, $2 \le d \le 12$) & Explicit $U_a$ matrices for $2 \le d \le 8$; entropies for $2 \le d \le 7$ & Conjecture~M feasibility, $K = d + j$ majorization, and exact bucket cover (all $d \ge 2$) \\
+Thm.~\ref{thm:obstruction} (Naimark \& obstruction) & Full projection \& Bessel proof, all $d \ge 2$ & Exact $583$-pair $(d, N)$ partition atlas for $2 \le d \le 12$ & None & Rational-cleared $(d - q)r \ge d$ equivalence, $r = 1$, top-band, $d \ge 5$ intermediate, general-$N$ majorization \\
+Thm.~\ref{thm:multiblock} (Shift-Fourier) & Full Fourier \& column proofs, all $d \ge 2$ & Exact checks on $62$ flat-Fourier triples ($4 \le d \le 10$) and $7$ symbolic $(2, 2)$ dims & Covered via Thm.~\ref{thm:conjm} and Thm.~\ref{thm:separation}(b) & Exact bucket-cover identity for shift-Fourier partitions \\
+Thm.~\ref{thm:separation} (Saturation \& separation) & Full $SU(2)$-block \& $W_{3,7}$ proofs & $65$ even-$d$ partition checks ($2 \le k \le 6$); symbolic $(4, 10)$, $(4, 14)$, $(6, 33)$, and $W_{3,7}$ & Explicit $U_a$ matrices and entropies for $(3, 7)$, $(4, 10)$, $(4, 14)$, $(6, 33)$ & Even-$d$ partition sum, $\lambda_0 = 2/M = d/N$, and cleared $(3, 7)$ bucket certificate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four supplementary verification layers in the companion repository are structured as follows:
 
 \begin{enumerate}
-  \item \textbf{Zero-float exact algebraic verifier (\texttt{verify/verify\_zero\_float.py}).} Enforces an internal AST audit returning $(0, 0, 0)$ (zero float literals, zero float/complex calls, zero floating-point module imports). Uses exact \texttt{fractions.Fraction}, polynomial cyclotomic rings $\mathbb{Q}[x]/(x^m - 1)$, and exact \texttt{SymPy} radical algebra to verify: (i) full symbolic unitarity and shift-Fourier Gram orthogonality of Theorem~\ref{thm:conjm} for all $15$ pairs with $2 \le d \le 6$ and cyclotomic orthogonality for all $66$ pairs with $2 \le d \le 12$; (ii) the complete $583$-pair $(d, N)$ obstruction atlas for $2 \le d \le 12$ ($77$ DFT multiples, $55$ Conjecture~M cases with $r \ge 2$, $79$ multi-block proved cases, $216$ other permitted cases, $66$ unit-remainder forbidden cases, $55$ top-band forbidden cases, and $35$ new intermediate forbidden cases starting at $(5, 17)$); (iii) Theorem~\ref{thm:multiblock}(b) across all $62$ flat-Fourier triples ($4 \le d \le 10$) and all $7$ symbolic $(q, r) = (2, 2)$ dimensions ($4 \le d \le 10$); (iv) Theorem~\ref{thm:separation}(a) across all $65$ even-dimension $(2k, kM)$ pairs ($2 \le k \le 6$, $4 \le M \le 4k$) plus symbolic root-of-unity checks for $(4, 10)$, $(4, 14)$, and $(6, 33)$; and (v) Theorem~\ref{thm:separation}(b) exact radical unitarity and bucket balance for $W_{3,7}$.
-  \item \textbf{50-digit independent numerical verification (\texttt{verify/hp\_check.py}).} Independently constructs explicit complex unitary matrices $U_a \in U(d)$ in 50-digit \texttt{mpmath} arithmetic, verifying unitarity and Gram residuals $\le 5.62 \times 10^{-50}$ across Theorem~\ref{thm:conjm} ($2 \le d \le 8$) and Theorem~\ref{thm:separation} ($(3, 7)$, $(4, 10)$, $(4, 14)$, $(6, 33)$), and computing all decimal entanglement entropies reported in Tables~\ref{tab:conjm} and~\ref{tab:separation} and Figure~\ref{fig:entropy}.
-  \item \textbf{Adversarial pytest suite (\texttt{tests/test\_all.py}).} Runs $10$ automated checks under \texttt{pytest -v -W error}, including $4$ negative controls confirming that $j = 1$ breaks cyclotomic cancellation, that alternating projections fail to reach zero Gram residual on forbidden Schur-minimal states such as $(3, 4)$, that perturbing shift $b_1$ by $1$ breaks bucket balance, and that random orthogonal support projections obey the partial-trace WCSG bound.
-  \item \textbf{Pure-Init Lean~4.36.0 formalization (\texttt{lean/MozesDenseCoding.lean}).} Formalizes $12$ all-dimension integer and list-majorization theorems with zero external dependencies (\texttt{Init}-only), \texttt{-DwarningAsError=true}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and every theorem audited by \texttt{lean/AuditAxioms.lean} to depend only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. Specifically, it formalizes the rational-cleared Master Trace-Obstruction equivalence, the $r = 1$, top-band, and infinite $d \ge 5$ intermediate obstruction theorems, Conjecture~M feasibility, universal rational-cleared Schur majorization for general $N$ and $K = d + j$, exact shift-Fourier bucket covers, the even-$d$ $SU(2)$-block partition and WCSG boundary identity, and the cleared $(3, 7)$ unistochastic bucket certificate.
+  \item \textbf{Zero-float exact algebraic verifier (\texttt{verify/verify\_zero\_float.py}).} Enforces an internal AST check reporting $(0, 0, 0)$ (zero float literals, zero float/complex calls, zero floating-point module imports). Uses exact \texttt{fractions.Fraction} bucket arithmetic, exact verification of the formal cyclic polynomial identity $(x^\delta - 1)\sum_{t=0}^{m-1} x^{\delta t} = 0$ in $\mathbb{Q}[x]/(x^m - 1)$ (which upon evaluation at any primitive $m$-th root of unity $\omega = e^{2\pi i/m}$ where $\omega^\delta \neq 1$ for $0 < \delta < m$ yields $\sum_{t=0}^{m-1} \omega^{\delta t} = 0$), and exact \texttt{SymPy} radical/cyclotomic algebra to check: (i) symbolic unitarity $W_{d,j}^\dagger W_{d,j} = I_d$ and bucket balance for Theorem~\ref{thm:conjm} across all $15$ pairs with $2 \le d \le 6$ and cyclic polynomial/bucket identities across all $66$ pairs with $2 \le d \le 12$; (ii) the $583$-pair $(d, N)$ partial atlas for $2 \le d \le 12$ ($77$ DFT multiples, $55$ Conjecture~M cases with $q = 1, r \ge 2$, $79$ multi-block proved cases, $216$ unresolved cases passing $(d - q)r \ge d$ beginning at $(4, 11)$, $66$ unit-remainder forbidden cases, $55$ top-band forbidden cases, and $35$ intermediate forbidden cases starting at $(5, 17)$); (iii) Theorem~\ref{thm:multiblock}(b) across all $62$ flat-Fourier triples ($4 \le d \le 10$) and all $7$ symbolic $(q, r) = (2, 2)$ dimensions ($4 \le d \le 10$); (iv) Theorem~\ref{thm:separation}(a) across all $65$ even-dimension $(2k, kM)$ pairs ($2 \le k \le 6$, $4 \le M \le 4k$) plus symbolic checks for $(4, 10)$, $(4, 14)$, and $(6, 33)$; and (v) Theorem~\ref{thm:separation}(b) exact radical unitarity and bucket balance for $W_{3,7}$.
+  \item \textbf{50-digit numerical matrix verifier (\texttt{verify/hp\_check.py}).} Constructs explicit complex unitary matrices $U_a \in U(d)$ in 50-digit \texttt{mpmath} arithmetic (\texttt{mp.dps = 50}), asserting max-entry residuals $\|U_a^\dagger U_a - I_d\|_{\max} < 10^{-45}$ and $\|G - I_N\|_{\max} < 10^{-45}$ (with observed maxima $\le 5.62 \times 10^{-50}$ on the reference environment) across Theorem~\ref{thm:conjm} ($2 \le d \le 8$) and Theorem~\ref{thm:separation} ($(3, 7)$, $(4, 10)$, $(4, 14)$, $(6, 33)$), and computing the decimal entanglement entropies in Tables~\ref{tab:conjm} and~\ref{tab:separation}.
+  \item \textbf{Automated pytest suite (\texttt{tests/test\_all.py}).} Executes $10$ automated tests under \texttt{pytest -v -W error}, comprising $6$ positive verification checks plus $3$ adversarial negative/sanity controls and $1$ positive operator-inequality consistency check: (i) at $j = 1$ ($K = d + 1$), although the formal frequency partition $\{0, \dots, d-1\} \cup \{d\}$ still covers $\Z_K$, the remainder-column character sum $\sum_{k=0}^{j-1} \eta^k$ equals $1 \neq 0$, reflecting that a column supported on the single coordinate $k = 0$ cannot be orthogonal to the constant column $w^{(0)}$; (ii) perturbing shift $b_1$ by $1$ breaks uniform bucket balance; (iii) an empirical alternating-projection sanity check on the analytically forbidden $(3, 4)$ Schur-minimal state confirms non-convergence to zero Gram error (complementing, not replacing, the analytical impossibility proof in Theorem~\ref{thm:obstruction}(b)); and (iv) a positive consistency check confirming that random orthogonal support projections in $d = 3, 4$ obey the partial-trace inequality $\Tr_A(\sum_a P_a) \le d I_d$ of Theorem~\ref{thm:cptp-collapse}(a).
+  \item \textbf{Pure-Init Lean~4.36.0 arithmetic formalization (\texttt{lean/MozesDenseCoding.lean}).} Formalizes $12$ all-dimension integer and list-majorization theorems with zero external library dependencies (\texttt{Init}-only), \texttt{-DwarningAsError=true} configured in \texttt{lean/lakefile.lean}, zero \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}, and audited by \texttt{lean/AuditAxioms.lean} to depend only on standard axioms $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$. Its scope is restricted to the rational-cleared Trace-Obstruction equivalence, the $r = 1$, top-band, and $d \ge 5$ intermediate obstruction inequalities, Conjecture~M feasibility, rational-cleared Schur majorization for general $N$ and $K = d + j$, exact shift-Fourier bucket covers, the even-$d$ $SU(2)$-block partition and WCSG boundary identity, and the cleared $(3, 7)$ bucket certificate.
 \end{enumerate}
 
 \appendix
 \section{Structured Reproduction and Parity Protocol}\label{app:repro}
 
-To reproduce every computational certificate, figure, test, Lean proof, and table-parity check from a clean checkout of \url{https://github.com/lluiseriksson/mozes-dense-coding}:
+The companion repository (\url{https://github.com/lluiseriksson/mozes-dense-coding}) was tested on Ubuntu~24.04 with Python~\texttt{3.12.3}, \texttt{sympy~1.14.0}, \texttt{mpmath~1.3.0}, \texttt{pytest~9.2.0}, \texttt{matplotlib~3.11.2}, \texttt{numpy~2.5.5}, and Lean~\texttt{4.36.0} (pinned via \texttt{lean/lean-toolchain} to \texttt{leanprover/lean4:v4.36.0}, with \texttt{lean/lakefile.lean} enforcing \texttt{-DwarningAsError=true} via \texttt{moreLeanArgs}). All numerical residuals in Layer~2 use the max-entry matrix norm $\|A - B\|_{\max} := \max_{i,j}|A_{ij} - B_{ij}|$ at \texttt{mp.dps = 50} (exact mathematical residuals are $0$; final digits at $10^{-51}$ depend on 50-digit transcendental evaluation). Layers~1 to~4 perform verification; Layer~5 performs figure generation, table-parity checking, and PDF compilation. Starting from the repository root:
 
 \begin{enumerate}
-  \item \textbf{Layer 1 (Zero-Float Exact Verifier):} Run \texttt{\small python verify/verify\_zero\_float.py}.
-  Expected output prints \texttt{\small AST\_AUDIT=(0, 0, 0)}, confirms all exact certificates, and writes \texttt{\small verify/certificates.json}.
-  \item \textbf{Layer 2 (50-Digit High-Precision Verifier):} Run\\
+  \item \textbf{Layer 1 (Zero-Float Exact Verifier, repo root):} Run\\
+  \texttt{\small python verify/verify\_zero\_float.py}\\
+  Checks \texttt{\small AST\_AUDIT=(0, 0, 0)}, evaluates all exact symbolic/rational certificates, and writes \texttt{\small verify/certificates.json}.
+  \item \textbf{Layer 2 (50-Digit Numerical Matrix Verifier, repo root):} Run\\
   \texttt{\small python verify/hp\_check.py}\\
-  Expected output ends with \texttt{\small HP\_ALL\_PASS} (all unitarity and Gram residuals $< 10^{-49}$), writing \texttt{\small verify/hp\_results.json}.
-  \item \textbf{Layer 3 (Adversarial Pytest Suite):} Run\\
+  Asserts all unitarity and Gram max-entry residuals $< 10^{-45}$ (observed maxima $\le 5.62 \times 10^{-50}$ on the reference environment), ends with \texttt{\small HP\_ALL\_PASS}, and writes \texttt{\small verify/hp\_results.json}.
+  \item \textbf{Layer 3 (Automated Pytest Suite, repo root):} Run\\
   \texttt{\small pytest -v -W error tests/test\_all.py}\\
   Expected output: \texttt{\small 10 passed}.
-  \item \textbf{Layer 4 (Pure-Init Lean~4.36.0 Build and Axiom Audit):} Inside \texttt{\small lean/}, run\\
-  \texttt{\small lake build \&\& lake env lean AuditAxioms.lean}\\
-  Expected output: clean build under \texttt{\small -DwarningAsError=true} with every audited theorem reporting axioms strictly inside \texttt{\small [propext, Quot.sound]}.
-  \item \textbf{Layer 5 (Figures, LaTeX Parity Check, and PDF Build):} Run\\
-  \texttt{\small python verify/make\_figures.py \&\& python verify/check\_tex\_parity.py}\\
-  and compile \texttt{\small paper/main.tex} twice via \texttt{\small pdflatex -interaction=nonstopmode main.tex}.
-  The parity script parses every data row of Tables~\ref{tab:conjm} and~\ref{tab:separation} and verifies digit-for-digit agreement with \texttt{\small verify/certificates.json} and \texttt{\small verify/hp\_results.json}.
+  \item \textbf{Layer 4 (Pure-Init Lean~4.36.0 Build and Axiom Audit, inside \texttt{lean/}):} Run\\
+  \texttt{\small cd lean \&\& lake build}\\
+  \texttt{\small lake env lean AuditAxioms.lean \&\& cd ..}\\
+  Expected output: clean build under \texttt{\small -DwarningAsError=true} (enforced in \texttt{\small lakefile.lean}) with all $12$ audited theorems reporting axioms $\subseteq \{\texttt{\small propext}, \texttt{\small Quot.sound}\}$.
+  \item \textbf{Layer 5 (Figures, Table-Parity Check, and PDF Build):} From the repository root, run\\
+  \texttt{\small python verify/make\_figures.py}\\
+  \texttt{\small python verify/check\_tex\_parity.py}\\
+  Note that \texttt{\small verify/make\_figures.py} evaluates the closed-form entropy $h_2(d/K)$ directly in 50-digit \texttt{\small mpmath} across $d \in \{3, 4, 5, 6, 8, 12\}$ for Figure~\ref{fig:entropy}, whereas explicit matrix verification in \texttt{\small verify/hp\_check.py} covers $2 \le d \le 8$ plus $(3, 7)$, $(4, 10)$, $(4, 14)$, and $(6, 33)$. Then compile the PDF inside \texttt{\small paper/} via two passes of\\
+  \texttt{\small pdflatex -interaction=nonstopmode main.tex}\\
+  The parity script parses every data row of Tables~\ref{tab:conjm} and~\ref{tab:separation} and checks digit-for-digit agreement with \texttt{\small verify/certificates.json} and \texttt{\small verify/hp\_results.json}.
 \end{enumerate}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 
 \bibitem{BW92}
 C.~H.~Bennett and S.~J.~Wiesner,
@@ -580,15 +628,20 @@ P.~S.~Bourdon, E.~Gerjuoy, J.~P.~McDonald, and H.~T.~Williams,
 \emph{Deterministic dense coding and entanglement entropy},
 Phys.\ Rev.\ A \textbf{77}, 022305 (2008); arXiv:0709.0563.
 
-\bibitem{GWB08}
-E.~Gerjuoy, H.~T.~Williams, and P.~S.~Bourdon,
-\emph{The augmented message-matrix approach to deterministic dense coding theory},
-arXiv:0809.0843 (2008).
+\bibitem{BC08}
+M.~R.~Beran and S.~M.~Cohen,
+\emph{Non-optimality of unitary operations for dense coding},
+Phys.\ Rev.\ A \textbf{78}, 062337 (2008); arXiv:0807.4552.
 
 \bibitem{BC09}
 M.~R.~Beran and S.~M.~Cohen,
 \emph{Phase boundaries in deterministic dense coding},
 Phys.\ Rev.\ A \textbf{79}, 032307 (2009); arXiv:0810.3608.
+
+\bibitem{BG10}
+P.~S.~Bourdon and E.~Gerjuoy,
+\emph{Overcoming a limitation of deterministic dense coding with a non-maximally entangled initial state},
+Phys.\ Rev.\ A \textbf{81}, 022314 (2010); arXiv:0906.0384.
 
 \bibitem{MOA11}
 A.~W.~Marshall, I.~Olkin, and B.~C.~Arnold,
