@@ -1,0 +1,257 @@
+{
+  "ast_audit": [
+    0,
+    0,
+    0
+  ],
+  "status": "ALL_ZERO_FLOAT_CERTIFICATES_PASS",
+  "theorem1_conjecture_m": {
+    "all_cyclotomic_pairs_d_le_12": 66,
+    "sympy_exact_unitary_pairs": 15
+  },
+  "theorem2_obstruction_atlas": {
+    "counts": {
+      "conj_m": 55,
+      "forbid_intermediate": 35,
+      "forbid_r1": 66,
+      "forbid_top_band": 55,
+      "multiblock_proved": 79,
+      "permitted_other": 216,
+      "r0_dft": 77
+    },
+    "first_intermediate": [
+      [
+        5,
+        17,
+        3,
+        2,
+        -1
+      ],
+      [
+        6,
+        26,
+        4,
+        2,
+        -2
+      ],
+      [
+        7,
+        30,
+        4,
+        2,
+        -1
+      ],
+      [
+        7,
+        37,
+        5,
+        2,
+        -3
+      ],
+      [
+        7,
+        38,
+        5,
+        3,
+        -1
+      ],
+      [
+        8,
+        42,
+        5,
+        2,
+        -2
+      ],
+      [
+        8,
+        50,
+        6,
+        2,
+        -4
+      ],
+      [
+        8,
+        51,
+        6,
+        3,
+        -2
+      ]
+    ],
+    "per_dim_summary": {
+      "10": {
+        "forbidden_schur_min": 23,
+        "intermediate_forbidden": [
+          62,
+          72,
+          73,
+          82,
+          83,
+          84
+        ],
+        "proved_schur_min": 31,
+        "total_N": 91
+      },
+      "11": {
+        "forbidden_schur_min": 27,
+        "intermediate_forbidden": [
+          68,
+          79,
+          90,
+          91,
+          101,
+          102,
+          103,
+          104
+        ],
+        "proved_schur_min": 37,
+        "total_N": 111
+      },
+      "12": {
+        "forbidden_schur_min": 29,
+        "intermediate_forbidden": [
+          86,
+          98,
+          110,
+          111,
+          122,
+          123,
+          124,
+          125
+        ],
+        "proved_schur_min": 43,
+        "total_N": 133
+      },
+      "2": {
+        "forbidden_schur_min": 1,
+        "intermediate_forbidden": [],
+        "proved_schur_min": 2,
+        "total_N": 3
+      },
+      "3": {
+        "forbidden_schur_min": 3,
+        "intermediate_forbidden": [],
+        "proved_schur_min": 4,
+        "total_N": 7
+      },
+      "4": {
+        "forbidden_schur_min": 5,
+        "intermediate_forbidden": [],
+        "proved_schur_min": 7,
+        "total_N": 13
+      },
+      "5": {
+        "forbidden_schur_min": 8,
+        "intermediate_forbidden": [
+          17
+        ],
+        "proved_schur_min": 10,
+        "total_N": 21
+      },
+      "6": {
+        "forbidden_schur_min": 10,
+        "intermediate_forbidden": [
+          26
+        ],
+        "proved_schur_min": 13,
+        "total_N": 31
+      },
+      "7": {
+        "forbidden_schur_min": 14,
+        "intermediate_forbidden": [
+          30,
+          37,
+          38
+        ],
+        "proved_schur_min": 17,
+        "total_N": 43
+      },
+      "8": {
+        "forbidden_schur_min": 16,
+        "intermediate_forbidden": [
+          42,
+          50,
+          51
+        ],
+        "proved_schur_min": 21,
+        "total_N": 57
+      },
+      "9": {
+        "forbidden_schur_min": 20,
+        "intermediate_forbidden": [
+          47,
+          56,
+          65,
+          66,
+          67
+        ],
+        "proved_schur_min": 26,
+        "total_N": 73
+      }
+    },
+    "total_pairs_d2_to_12": 583
+  },
+  "theorem3_multiblock": {
+    "flat_fourier_triples": 62,
+    "q2_r2_sympy_dims": 7
+  },
+  "theorem4a_even_d_su2": {
+    "sympy_spot_checks": [
+      {
+        "M": 5,
+        "N": 10,
+        "d": 4,
+        "lam0": "2/5",
+        "parts": [
+          4,
+          1
+        ],
+        "schur_min_gap": 0
+      },
+      {
+        "M": 7,
+        "N": 14,
+        "d": 4,
+        "lam0": "2/7",
+        "parts": [
+          4,
+          3
+        ],
+        "schur_min_gap": -2
+      },
+      {
+        "M": 11,
+        "N": 33,
+        "d": 6,
+        "lam0": "2/11",
+        "parts": [
+          4,
+          4,
+          3
+        ],
+        "schur_min_gap": -3
+      }
+    ],
+    "total_even_d_kM_pairs": 65
+  },
+  "theorem4b_d3_N7": {
+    "N": 7,
+    "buckets_exact": true,
+    "col2_exact": [
+      "sqrt(6)/18 + 2*sqrt(3)*I/9",
+      "sqrt(6)*(4 - sqrt(2)*I)/18",
+      "-5*sqrt(6)/18 - sqrt(3)*I/9"
+    ],
+    "d": 3,
+    "lambda": [
+      "3/7",
+      "2/7",
+      "2/7"
+    ],
+    "shifts": [
+      0,
+      3,
+      4
+    ],
+    "unitarity_exact": true
+  }
+}

@@ -1,0 +1,14 @@
+import MozesDenseCoding
+
+#print axioms MozesDenseCoding.master_trace_obstruction_equiv
+#print axioms MozesDenseCoding.obstruction_r_eq_one
+#print axioms MozesDenseCoding.obstruction_top_band
+#print axioms MozesDenseCoding.obstruction_intermediate_family
+#print axioms MozesDenseCoding.conj_m_satisfies_obstruction
+#print axioms MozesDenseCoding.schur_majorization_general_N
+#print axioms MozesDenseCoding.schur_majorization_conjecture_m
+#print axioms MozesDenseCoding.bucket_cover_conjecture_m
+#print axioms MozesDenseCoding.multiblock_unique_cover
+#print axioms MozesDenseCoding.even_d_su2_partition_theorem
+#print axioms MozesDenseCoding.even_d_wcsg_boundary_identity
+#print axioms MozesDenseCoding.theorem4b_d3_N7_certificate
